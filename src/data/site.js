@@ -1,3 +1,4 @@
+
 export const profile = {
   name: 'MANISH KUMAR',
   firstName: 'MANISH',
@@ -59,7 +60,7 @@ export const education = [
 ]
 
 export const skillGroups = [
-  { title: 'Languages', skills: ['Java', 'Python','C', 'SQL'] },
+  { title: 'Languages', skills: ['Java', 'Python', 'C', 'SQL'] },
   { title: 'Frontend', skills: ['HTML', 'CSS', 'JavaScript', 'React.js'] },
   { title: 'Backend', skills: ['Spring Boot', 'REST APIs'] },
   { title: 'Database', skills: ['MySQL'] },
@@ -89,7 +90,8 @@ export const ferrywala = {
     'Order Tracking',
   ],
   tech: ['Java', 'Spring Boot', 'React.js', 'MySQL', 'REST API', 'WebSocket'],
-  github: 'https://github.com/manishyadav73',
+  github: 'https://github.com/manishyadav73/FerryWalaProduction',
+  live: 'https://ferrywalla.vercel.app/',
   nodes: [
     { title: 'Vendor', note: 'Products & Orders' },
     { title: 'Spring Boot', note: 'REST APIs', accent: true },
