@@ -8,7 +8,6 @@ import Skills from './components/Skills'
 import Achievements from './components/Achievements'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import Cursor from './components/Cursor'
 import Marquee from './components/Marquee'
 import { heroStack } from './data/site'
 
@@ -17,18 +16,17 @@ const marqueeItems = [...heroStack, 'REST APIs', 'Python']
 function App() {
   return (
     <div id="top" className="app">
-      <a href="#about" className="skip-link">
-        Skip to content
+      <a href="#projects" className="skip-link">
+        Skip to projects
       </a>
-      <Cursor />
       <Navbar />
       <main>
         <Hero />
         <Marquee items={marqueeItems} />
-        <About />
-        <Education />
         <Projects />
+        <About />
         <Experience />
+        <Education />
         <Skills />
         <Achievements />
         <Contact />

@@ -2622,3 +2622,45 @@ ol {
     transform: none;
   }
 }
+
+/* Paper, forest ink and an editorial serif for the personal introduction. */
+:root {
+  --paper: #f7f5ed;
+  --paper-2: #eaece2;
+  --ink: #182c23;
+  --ink-2: #3b5045;
+  --ink-3: #58695e;
+  --line: #d3d9ca;
+  --line-strong: #aab9a9;
+  --violet: #42734f;
+  --violet-d: #2e5c3e;
+  --violet-l: #c1e2b3;
+  --lav: #e0ebd8;
+  --night: #15271f;
+  --night-2: #223d30;
+}
+.hero {
+  background: radial-gradient(ellipse at 88% 36%, #dce7d6 0%, transparent 54%), var(--paper);
+}
+.hero::before, .hero::after { display: none; }
+.nav--solid { background: rgb(247 245 237 / 92%); }
+.hero__title .mask:nth-child(2) {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  text-transform: capitalize;
+  letter-spacing: -.07em;
+  line-height: 1;
+}
+.hero__title .mask:nth-child(2) .ch:not(:first-child) { text-transform: lowercase; }
+.ch, .hero__stop { animation: none; }
+.portrait__back-fill { background: #d5e5c6; }
+.eyebrow__dot { box-shadow: 0 0 0 5px #42734f20; }
+.marquee { background: var(--night); color: var(--paper); padding-block: 18px; }
+.marquee__group li { font-size: clamp(1.25rem, 3vw, 3.2rem); }
+.marquee__group li.is-outline { color: #b9d2b5; -webkit-text-stroke: 0; }
+.marquee__group i { width: 10px; height: 10px; background: #bddea3; }
+.proj__link + .proj__link { margin-inline-start: 12px; }
+@media (max-width: 600px) {
+  .hero__cta { flex-wrap: wrap; }
+  .contact__lead, .contact__list { grid-column: 1 / -1; min-width: 0; }
+}

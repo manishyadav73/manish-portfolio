@@ -2,6 +2,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { ferrywala, prognosai, supportingProjects } from '../data/site'
+import MixPreview from './MixPreview'
 import TiltCard from './TiltCard'
 import SectionHeading from './SectionHeading'
 
@@ -147,13 +148,13 @@ function RulArt({ reduced }) {
         </svg>
 
         <div className="rul__models">
-          {prognosai.models.map(([model, type, score]) => (
+          {prognosai.models.map(([model, type, name]) => (
             <div key={model} className="rul__model">
               <div>
                 <p>{model}</p>
-                <span>{type}</span>
+                <span>{name}</span>
               </div>
-              <b>{score}</b>
+              <b>{type}</b>
             </div>
           ))}
         </div>
@@ -171,9 +172,10 @@ export default function Projects() {
         <SectionHeading
           label="Projects"
           title="Selected work."
-          description="Systems I have built: a marketplace, two operational tools and a predictive model."
+          description="Find a street vendor, mix two tracks or explore how sensor readings become a maintenance forecast."
         />
 
+        <MixPreview />
         <div className="projects grid12">
           <TiltCard span="lg" className="proj--ferry">
             <FerryArt />

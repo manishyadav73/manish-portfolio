@@ -50,7 +50,7 @@ export default function Hero() {
         <div className="hero__copy">
           <motion.p {...fade(0.15)} className="eyebrow">
             <span className="eyebrow__dot" aria-hidden="true" />
-            Final year CSE student
+            Full-stack developer · Chennai
           </motion.p>
 
           <h1 className="hero__title">
@@ -99,8 +99,8 @@ export default function Hero() {
             <li key={tech}>{tech}</li>
           ))}
         </ul>
-        <a href="#about" className="hero__scroll">
-          <span>Scroll</span>
+        <a href="#projects" className="hero__scroll">
+          <span>Selected work</span>
           <i aria-hidden="true" />
         </a>
       </motion.div>

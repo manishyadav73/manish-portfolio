@@ -5,7 +5,7 @@ export const profile = {
   lastName: 'KUMAR',
   role: 'Final Year CSE Student',
   tagline:
-    'Computer Science Engineering student building practical digital products with React, Java, Spring Boot and SQL.',
+    'I build software for the street, the engine room and the DJ booth. My tools are Java, Spring Boot and React.',
   email: '', // add your email here to show the Email link in Contact
   location: 'Chennai, India',
   github: 'https://github.com/manishyadav73',
@@ -14,9 +14,9 @@ export const profile = {
 }
 
 export const navLinks = [
+  { href: '#projects', label: 'Work' },
   { href: '#about', label: 'About' },
   { href: '#education', label: 'Education' },
-  { href: '#projects', label: 'Projects' },
   { href: '#experience', label: 'Experience' },
   { href: '#skills', label: 'Skills' },
   { href: '#contact', label: 'Contact' },
@@ -78,9 +78,9 @@ export const ferrywala = {
   kind: 'Full-stack',
   summary: 'A hyperlocal marketplace connecting customers with nearby vendors.',
   description:
-    'FerryWala is a full-stack hyperlocal marketplace designed to connect customers with nearby vendors through a simple digital ordering experience.',
+    'A vegetable seller can pass a street full of customers without either side knowing. FerryWala lets residents find nearby vendors and order from their carts.',
   detail:
-    'The application includes product management, cart and checkout workflows, order management, authentication, role-based access, and real-time order updates.',
+    'Vendors manage stock and accept orders in their dashboard. Spring Boot sends order updates over WebSocket so customers can follow the order without refreshing.',
   features: [
     'JWT Authentication',
     'Role-Based Access',
@@ -128,8 +128,8 @@ export const prognosai = {
     'The project combines time-series feature engineering with LSTM and GRU models and presents predictive maintenance insights through a Streamlit dashboard.',
   tech: ['Python', 'LSTM', 'GRU', 'Time-Series', 'Feature Engineering', 'Streamlit'],
   models: [
-    ['LSTM', 'Sequence Model', '94.2%'],
-    ['GRU', 'Sequence Model', '92.8%'],
+    ['LSTM', 'Sequence model', 'Long short-term memory'],
+    ['GRU', 'Sequence model', 'Gated recurrent unit'],
   ],
 }
 
@@ -155,7 +155,7 @@ export const experience = {
 export const heroStack = ['React', 'Java', 'Spring Boot', 'MySQL', 'JavaScript', 'Git']
 
 export const aboutStats = [
-  { value: '4', label: 'Projects built', note: 'Marketplace, operations tools and an ML system' },
+  { value: '5', label: 'Selected projects', note: 'Marketplace, music software, operations tools and machine learning' },
   { value: '8.3', label: 'B.Tech CGPA', note: 'Computer Science Engineering, Vel Tech' },
   { value: '5606', label: 'TCS CodeVita rank', note: 'Season XIII, global ranking' },
   { value: '2027', label: 'Graduating', note: 'Open to software engineering roles' },
