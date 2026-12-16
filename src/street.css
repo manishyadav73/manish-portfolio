@@ -1,0 +1,323 @@
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2 {
+  margin: 0;
+}
+main {
+  background: #fff0d5;
+  color: #201b15;
+  font:
+    700 18px/1.5 Manrope,
+    sans-serif;
+  --red: #ad2114;
+  overflow: clip;
+}
+header,
+nav,
+.tools,
+.toggle,
+.lights {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+header {
+  padding: 10px 4%;
+  gap: 2vw;
+  border-bottom: 2px solid;
+}
+strong,
+h1,
+h2 {
+  font:
+    400 clamp(32px, 4vw, 70px)/1 "Caveat Brush",
+    cursive;
+}
+header strong {
+  transform: rotate(-4deg);
+  border-bottom: 3px solid var(--red);
+}
+header span {
+  flex: 1;
+  border-bottom: 2px solid;
+}
+button {
+  cursor: pointer;
+  color: white;
+  background: #ad2114;
+  border: 0;
+  padding: 0.55em 1em;
+  font: inherit;
+  min-height: 44px;
+  border-radius: 3px;
+}
+.toggle {
+  background: none;
+  color: inherit;
+  gap: 6px;
+  padding: 0;
+  font-size: 16px;
+}
+.toggle i {
+  border: 2px solid;
+  border-radius: 14px;
+  width: 42px;
+  padding: 2px;
+}
+.toggle i:before {
+  content: "";
+  display: block;
+  background: var(--red);
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+}
+.night i:before {
+  margin-left: auto;
+}
+.hero,
+.stall {
+  position: relative;
+}
+.hero {
+  height: 44.45vw;
+}
+.lane,
+.hero:before {
+  position: absolute;
+  inset: 0;
+  background: url(/lane.webp) center/100% 100%;
+}
+h1,
+.intro,
+.cart {
+  position: absolute;
+}
+h1 {
+  left: 7%;
+  top: 23%;
+  width: 42%;
+  rotate: 8deg;
+}
+.intro {
+  top: 55%;
+  left: 8%;
+  font-size: 1.78vw;
+}
+a,
+summary {
+  color: var(--red);
+  cursor: pointer;
+  text-underline-offset: 5px;
+}
+.intro a {
+  display: block;
+  margin-top: 0.6em;
+  width: max-content;
+  border-bottom: 3px solid;
+  text-decoration: none;
+}
+.cart {
+  bottom: 0;
+  width: 26%;
+  left: 29%;
+}
+#ferry {
+  border-top: 3px solid;
+  display: grid;
+  align-items: center;
+}
+.stall img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.shutter {
+  position: absolute;
+  inset: 33% 20% 4% 15%;
+  background: repeating-linear-gradient(#34644e, #275644 13px, #17271d 15px);
+  rotate: 4deg;
+  border-bottom: 7px solid;
+}
+.lights {
+  position: absolute;
+  top: 34%;
+  left: 17%;
+  width: 63%;
+  justify-content: space-around;
+  rotate: 5deg;
+  border-top: 2px solid black;
+}
+.lights i {
+  background: #988561;
+  border-top: 7px solid black;
+  width: 14px;
+  height: 24px;
+  border-radius: 36%;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+article {
+  padding: 6%;
+  font-size: clamp(18px, 1.65vw, 30px);
+}
+h2,
+.receipt strong {
+  color: var(--red);
+}
+.receipt {
+  background: repeating-linear-gradient(#fff9ec, #fff9ec 1.85em, #bdc9cb 1.9em);
+  color: #241c13;
+  padding: 6% 9%;
+  clip-path: polygon(
+    0 2%,
+    23% 0,
+    42% 2%,
+    98% 0,
+    100% 65%,
+    98% 99%,
+    55% 97%,
+    1% 100%,
+    2% 39%
+  );
+  line-height: 1.9;
+}
+.receipt strong {
+  color: #ad2114;
+  font-size: 2em;
+}
+.receipt button {
+  margin-top: 0.6em;
+  width: 100%;
+}
+details,
+nav {
+  margin: 1em 0;
+}
+.night {
+  color: #fff2ce;
+  background: #182520;
+  --red: #ffae80;
+}
+.night .lane,
+.night .stall img,
+.night .hero:before {
+  filter: brightness(0.65) sepia(0.3);
+}
+.night .intro {
+  background: #182520;
+  padding: 0.3em;
+}
+.night .lights i {
+  background: #fff7b9;
+  box-shadow: 0 5px 18px 7px #ffbd47;
+}
+dialog {
+  width: min(94%, 780px);
+  padding: 4%;
+  background: white;
+  color: #211d18;
+  --red: #982314;
+  font-size: 16px;
+}
+dialog::backdrop {
+  background: #111b;
+}
+.tools {
+  justify-content: space-between;
+}
+:focus-visible {
+  outline: 3px dashed currentColor;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 7px #367452;
+}
+@media (min-width: 761px) {
+  #ferry {
+    grid-template-columns: 53% 47%;
+  }
+}
+@media (max-width: 760px) {
+  header {
+    font-size: 15px;
+  }
+  .toggle svg {
+    width: 18px;
+  }
+  .hero {
+    height: calc(129vw + 110px);
+  }
+  .hero:before {
+    content: "";
+    bottom: auto;
+    height: 51vw;
+    background-size: 197% auto;
+    background-position: left top;
+  }
+  .lane {
+    top: auto;
+    height: 78vw;
+    background-size: auto 100%;
+    background-position: right;
+  }
+  h1 {
+    width: 84%;
+    left: 13%;
+    top: 20vw;
+  }
+  .intro {
+    left: 0;
+    top: 51vw;
+    padding: 10px 5%;
+    width: 100%;
+    font-size: clamp(14px, 4.2vw, 21px);
+    background: #fff0d5;
+  }
+  .cart {
+    width: 50%;
+    left: 0;
+  }
+  .stall {
+    max-height: 85vw;
+    overflow: hidden;
+  }
+  article {
+    padding: 5%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lights i {
+    transition: none;
+  }
+}
+@media print {
+  header,
+  section,
+  .tools {
+    display: none;
+  }
+  dialog[open] {
+    position: static;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: none;
+    font-size: 10pt;
+  }
+  dialog::backdrop {
+    background: none;
+  }
+  h2 {
+    font-size: 20pt;
+  }
+  p,
+  h3 {
+    margin: 6pt 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .shutter { display: none } }
