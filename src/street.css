@@ -320,4 +320,45 @@ dialog::backdrop {
     margin: 6pt 0;
   }
 }
-@media (prefers-reduced-motion: reduce) { .shutter { display: none } }
+@media (prefers-reduced-motion: reduce) {
+  .shutter {
+    display: none;
+  }
+}
+.hero h1 {
+  text-align: center;
+  color: #532719;
+  white-space: nowrap;
+  font-size: 6.65vw;
+  line-height: 1.4;
+  font-family: "Caveat Brush", "Sign fallback", Arial, sans-serif;
+  -webkit-text-stroke: 0.06vw;
+}
+.paint {
+  position: absolute;
+  inset: 0;
+  color: #ae2112;
+}
+.paint::after {
+  content: "";
+  position: absolute;
+  bottom: 5%;
+  left: 15%;
+  width: 30%;
+  border-top: 0.3vw solid;
+  border-radius: 50%;
+  transform: rotate(-7deg);
+}
+.night .hero h1 {
+  background: #ffebca;
+}
+@media (max-width: 760px) {
+  .hero h1 {
+    font-size: 13.3vw;
+  }
+}
+@font-face {
+  font-family: "Sign fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 84%;
+}

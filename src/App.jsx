@@ -153,8 +153,8 @@ export default function App() {
       });
       gsap.fromTo(
         ".paint",
-        { strokeDashoffset: 1 },
-        { strokeDashoffset: 0, duration: 0.72, stagger: 0.57, ease: "none" },
+        { clipPath: "inset(0 100% 0 0)" },
+        { clipPath: "inset(0 0% 0 0)", duration: 1.2, ease: "none" },
       );
       const scrollTrigger = {
         trigger: ".hero",
@@ -207,39 +207,11 @@ export default function App() {
       </header>
       <section className="hero">
         <div className="lane" />
-        <h1 aria-label="Manish Kumar">
-          <svg viewBox="0 0 600 140" aria-hidden="true">
-            <mask id="ink">
-              <g
-                stroke="white"
-                strokeWidth="44"
-                fill="none"
-                strokeLinejoin="round"
-              >
-                {[0, 300].map((x) => (
-                  <path
-                    key={x}
-                    transform={"translate(" + x + " 0)"}
-                    className="paint"
-                    pathLength="1"
-                    d="M0 121L36 10 38 125 78 13 78 123 117 12 118 123 156 12 157 123 195 12 195 123 232 12 232 123 270 12 270 123 300 16 300 126"
-                  />
-                ))}
-              </g>
-            </mask>
-            <g mask="url(#ink)" fill="#b72312">
-              <text
-                x="22"
-                y="102"
-                fontSize="103"
-                textLength="556"
-                lengthAdjust="spacingAndGlyphs"
-              >
-                Manish Kumar
-              </text>
-              <path d="M80 121Q170 100 252 118Q180 114 80 126" />
-            </g>
-          </svg>
+        <h1>
+          Manish Kumar
+          <span aria-hidden="true" className="paint">
+            Manish Kumar
+          </span>
         </h1>
         <div className="intro">
           Full-stack developer · B.Tech CSE
