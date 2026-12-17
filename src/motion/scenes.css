@@ -14,3 +14,6 @@
   .story-run{border-right:1px solid #aa9a78}
 }
 @media(max-height:609px),(prefers-reduced-motion:reduce){.story-run{padding-bottom:0}.story-pin{position:relative;top:auto}}
+.instrument-mount{aspect-ratio:215/216;min-width:0}
+.gauge-instrument .gauge-hand{transition:none}
+.rul-chart{background:#f1e6cb;border:1px solid #929c85;display:block}

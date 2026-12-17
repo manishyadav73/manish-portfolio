@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { lazy,Suspense,useRef,useState } from 'react'
+import { useMotionView } from '../motion/useMotionView'
 import OrderWire from '../motion/OrderWire'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { ferrywala, mixCopy, projectCopy, prognosai, supportingProjects } from '../data/site'
@@ -133,28 +134,16 @@ export function CounterWindow({ hotel = false }) {
   )
 }
 
+const GaugeInstrument=lazy(()=>import('../motion/GaugeInstrument'))
+
 export function GaugeWindow() {
+  const host=useRef(null),awake=useMotionView(host)
   const [model, setModel] = useState(0)
   return (
-    <div className="shop-window gauge-window">
-      <svg viewBox="0 0 215 136" aria-hidden="true" stroke="#273b32" strokeLinejoin="round">
-        <path d="M12 130 14 92a93 89 0 0 1 186 1l3 36Z" fill="#8b9a81" strokeWidth="4" />
-        <path d="M24 116a83 83 0 0 1 166 0Z" fill="#f3e7c5" strokeWidth="3" />
-        <path d="M46 71a73 73 0 0 1 86-25" stroke="#5f7a5b" strokeWidth="8" fill="none" />
-        <path d="M139 51a73 73 0 0 1 28 31" stroke="#b56843" strokeWidth="8" fill="none" />
-        {Array.from({ length: 13 }, (_, i) => (
-          <path
-            key={i}
-            transform={`rotate(${(i - 6) * 14} 107 108)`}
-            d="M107 42v8"
-            strokeWidth="2"
-          />
-        ))}
-        <g className="gauge-hand" style={{ transform: `rotate(${model ? 40 : -43}deg)` }}>
-          <path d="m102 106 5-58 4 60Z" fill="#a8412e" strokeWidth="2" />
-        </g>
-        <circle cx="107" cy="108" r="8" fill="#4a5746" />
-      </svg>
+    <div ref={host} className="shop-window gauge-window">
+      <div className="instrument-mount">
+        {awake && <Suspense fallback={null}><GaugeInstrument model={model}/></Suspense>}
+      </div>
       <div className="model-switch">
         {prognosai.models.map(([code, type, name], i) => (
           <button type="button" key={code} aria-pressed={model === i} onClick={() => setModel(i)}>
