@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
-import { navLinks, profile } from '../data/site'
+import { navCopy, navLinks, profile } from '../data/site'
 import { easeOut } from '../lib/motion'
 import { GitHubIcon, LinkedInIcon } from './SocialIcons'
 
@@ -61,9 +61,9 @@ export default function Navbar() {
       transition={{ duration: 0.8, ease: easeOut, delay: 0.1 }}
       className={`nav${scrolled || open ? ' nav--solid' : ''}`}
     >
-      <nav className="wrap nav__bar" aria-label="Primary">
+      <nav className="wrap nav__bar" aria-label={navCopy.primary}>
         <a href="#top" className="nav__brand" onClick={() => setOpen(false)}>
-          MANISH<span>.DEV</span>
+          {navCopy.brand}<span>{navCopy.suffix}</span>
         </a>
 
         <ul className="nav__links">
@@ -82,17 +82,17 @@ export default function Navbar() {
         <div className="nav__end">
           <a href={profile.github} target="_blank" rel="noreferrer" className="nav__github">
             <GitHubIcon size={15} />
-            GitHub
+            {navCopy.github}
           </a>
           <button
             type="button"
             className={`nav__toggle${open ? ' is-open' : ''}`}
-            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-label={open ? navCopy.closeMenu : navCopy.openMenu}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((value) => !value)}
           >
-            <span className="nav__toggle-text">{open ? 'Close' : 'Menu'}</span>
+            <span className="nav__toggle-text">{open ? navCopy.close : navCopy.menu}</span>
             <span className="nav__toggle-bars" aria-hidden="true">
               <i />
               <i />
@@ -129,10 +129,10 @@ export default function Navbar() {
             </ul>
             <div className="sheet__foot">
               <a href={profile.github} target="_blank" rel="noreferrer">
-                <GitHubIcon size={16} /> GitHub
+                <GitHubIcon size={16} /> {navCopy.github}
               </a>
               <a href={profile.linkedin} target="_blank" rel="noreferrer">
-                <LinkedInIcon size={16} /> LinkedIn
+                <LinkedInIcon size={16} /> {navCopy.linkedin}
               </a>
             </div>
           </motion.div>

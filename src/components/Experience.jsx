@@ -1,4 +1,4 @@
-import { experience } from '../data/site'
+import { experienceCopy, experience } from '../data/site'
 import Reveal from './Reveal'
 
 export default function Experience() {
@@ -7,7 +7,7 @@ export default function Experience() {
       <div className="wrap">
         <div className="xp grid12">
           <Reveal className="xp__meta">
-            <p className="xp__label">Experience</p>
+            <p className="xp__label">{experienceCopy.label}</p>
             <p className="xp__kind">{experience.kind}</p>
             <p className="xp__role">{experience.role}</p>
           </Reveal>
@@ -22,7 +22,7 @@ export default function Experience() {
 
             <div className="xp__cols">
               <Reveal className="xp__col" delay={0.05}>
-                <h3>What I did</h3>
+                <h3>{experienceCopy.did}</h3>
                 <ul>
                   {experience.points.map((point) => (
                     <li key={point}>{point}</li>
@@ -30,7 +30,7 @@ export default function Experience() {
                 </ul>
               </Reveal>
               <Reveal className="xp__col" delay={0.12}>
-                <h3>Focus areas</h3>
+                <h3>{experienceCopy.focus}</h3>
                 <ul>
                   {experience.focus.map((item) => (
                     <li key={item}>{item}</li>

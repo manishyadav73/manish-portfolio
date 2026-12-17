@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { education } from '../data/site'
+import { educationCopy, education } from '../data/site'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 
@@ -15,8 +15,8 @@ export default function Education() {
     <section id="education" className="section section--tint">
       <div className="wrap">
         <SectionHeading
-          label="Education"
-          title="From Daudnagar to Vel Tech."
+          label={educationCopy.label}
+          title={educationCopy.title}
         />
 
         <div className="timeline" ref={trackRef}>
@@ -32,7 +32,7 @@ export default function Education() {
               </Reveal>
               <Reveal className="edu edu--main" delay={0.05}>
                 <div className="edu__text">
-                  <p className="edu__tag">Bachelor of Technology</p>
+                  <p className="edu__tag">{educationCopy.degree}</p>
                   <h3 className="edu__title">{primary.title}</h3>
                   <p className="edu__place">{primary.place}</p>
                   <p className="edu__loc">{primary.location}</p>

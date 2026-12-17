@@ -1,15 +1,16 @@
+import { mixCopy } from '../data/site'
 import { useState } from 'react'
 import './MixPreview.css'
 
 const decks = [
-  { label: 'A', offset: 1 },
-  { label: 'B', offset: 4 },
+  { label: mixCopy.a, offset: 1 },
+  { label: mixCopy.b, offset: 4 },
 ]
 
 function Deck({ label, offset, gain }) {
   return (
     <div className="mix-deck">
-      <div className="mix-readout"><span>Deck {label}</span><output>{Math.round(gain * 100)}%</output></div>
+      <div className="mix-readout"><span>{mixCopy.deck} {label}</span><output>{Math.round(gain * 100)}{mixCopy.percent}</output></div>
       <div className="mix-wave" aria-hidden="true">
         {Array.from({ length: 42 }, (_, i) => {
           const peak = Math.abs(Math.sin(i * 0.36 + offset) * Math.cos(i * 0.91 + offset))
@@ -28,19 +29,19 @@ export default function MixPreview() {
   return (
     <article className="mix-feature" id="dj-nova">
       <div className="mix-copy">
-        <p className="mix-kicker"><span aria-hidden="true">◉</span> Music software · In development</p>
-        <h3>DJ<span>–</span>NOVA</h3>
-        <p>I’m building an autonomous DJ that hands off between tracks. When a transition calls for a clean fade, one deck eases out as the next comes in.</p>
-        <ul aria-label="DJ-NOVA technologies"><li>Spring Boot</li><li>FastAPI</li><li>React</li><li>PostgreSQL</li></ul>
+        <p className="mix-kicker"><span aria-hidden="true">{mixCopy.disc}</span> {mixCopy.kicker}</p>
+        <h3>{mixCopy.name}</h3>
+        <p>{mixCopy.description}</p>
+        <ul aria-label={mixCopy.techLabel}><li>{mixCopy.spring}</li><li>{mixCopy.api}</li><li>{mixCopy.react}</li><li>{mixCopy.postgres}</li></ul>
       </div>
       <div className="mix-console">
-        <div className="mix-label"><strong>Transition preview</strong><span>Visual demo</span></div>
+        <div className="mix-label"><strong>{mixCopy.preview}</strong><span>{mixCopy.demo}</span></div>
         <div className="mix-decks">{decks.map((deck, index) => <Deck key={deck.label} {...deck} gain={gains[index]} />)}</div>
-        <label htmlFor="crossfade">Crossfader</label>
+        <label htmlFor="crossfade">{mixCopy.crossfader}</label>
         <input id="crossfade" type="range" min="0" max="100" value={position}
-          aria-describedby="mix-hint" aria-valuetext={Math.round(gains[0] * 100) + '% deck A, ' + Math.round(gains[1] * 100) + '% deck B'}
+          aria-describedby="mix-hint" aria-valuetext={Math.round(gains[0] * 100) + mixCopy.gainA + Math.round(gains[1] * 100) + mixCopy.gainB}
           onChange={event => setPosition(Number(event.target.value))} />
-        <p id="mix-hint">Move the fader to see each deck’s gain change.</p>
+        <p id="mix-hint">{mixCopy.hint}</p>
       </div>
     </article>
   )

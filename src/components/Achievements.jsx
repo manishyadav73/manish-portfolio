@@ -1,3 +1,4 @@
+import { awardCopy } from '../data/site'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 
@@ -6,34 +7,33 @@ export default function Achievements() {
     <section id="achievements" className="section section--tint">
       <div className="wrap">
         <SectionHeading
-          label="Achievements"
-          title="Proof of work."
-          description="Competitive programming and problem solving beyond academic coursework."
+          label={awardCopy.label}
+          title={awardCopy.title}
+          description={awardCopy.description}
         />
 
         <div className="award grid12">
           <Reveal className="award__text">
-            <p className="award__event">TCS CodeVita, Season XIII</p>
+            <p className="award__event">{awardCopy.event}</p>
             <p className="award__rank">
-              5606
-              <span>global rank</span>
+              {awardCopy.rank}
+              <span>{awardCopy.rankLabel}</span>
             </p>
             <p className="award__copy">
-              Secured a global rank in TCS CodeVita Season XIII, demonstrating competitive programming and
-              problem-solving skills.
+              {awardCopy.text}
             </p>
             <ul className="award__tags">
-              <li>Problem Solving</li>
-              <li>Algorithms</li>
-              <li>Competitive Programming</li>
+              <li>{awardCopy.problem}</li>
+              <li>{awardCopy.algorithms}</li>
+              <li>{awardCopy.competitive}</li>
             </ul>
           </Reveal>
 
           <Reveal className="award__media" delay={0.08}>
             <figure>
               <img
-                src="/codevita-certificate.jpg"
-                alt="TCS CodeVita Season XIII rank certificate"
+                src={awardCopy.image}
+                alt={awardCopy.alt}
                 loading="lazy"
               />
             </figure>

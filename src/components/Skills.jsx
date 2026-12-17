@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { skillGroups } from '../data/site'
+import { skillsCopy, skillGroups } from '../data/site'
 import { easeOut } from '../lib/motion'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
@@ -10,7 +10,7 @@ export default function Skills() {
   return (
     <section id="skills" className="section section--tint">
       <div className="wrap">
-        <SectionHeading label="Skills" title="The tools I build with." />
+        <SectionHeading label={skillsCopy.label} title={skillsCopy.title} />
 
         <div className="skills">
           {skillGroups.map((group, index) => (
@@ -39,8 +39,7 @@ export default function Skills() {
         </div>
 
         <Reveal as="p" className="skills__note">
-          I focus on understanding the fundamentals behind the tools I use, while expanding my technical
-          skill set through projects and problem solving.
+          {skillsCopy.note}
         </Reveal>
       </div>
     </section>

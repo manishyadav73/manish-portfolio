@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion, useReducedMotion, useTransform } from 'framer-motion'
 import manishPhoto from '../assets/manish.png'
 import { easeOut } from '../lib/motion'
-import { experience, profile } from '../data/site'
+import { portraitCopy, experience, profile } from '../data/site'
 
 const clockFormat = new Intl.DateTimeFormat('en-GB', {
   hour: '2-digit',
@@ -67,7 +67,7 @@ export default function HeroPortrait({ mx, my }) {
             src={manishPhoto}
             width={1536}
             height={1024}
-            alt="Manish Kumar, final year Computer Science Engineering student"
+            alt={portraitCopy.alt}
             className="portrait__img"
             initial={reduced ? false : { scale: 1.22 }}
             animate={{ scale: 1 }}
@@ -82,9 +82,9 @@ export default function HeroPortrait({ mx, my }) {
 
       <motion.p {...enter(1.1, { x: 12 })} className="portrait__meta">
         <span className="portrait__clock">
-          {profile.location.split(',')[0]} {time} IST
+          {profile.location.split(',')[0]} {time} {portraitCopy.zone}
         </span>
-        <span>Class of 2027</span>
+        <span>{portraitCopy.year}</span>
       </motion.p>
 
       <motion.div className="portrait__float portrait__float--status" style={{ x: floatX, y: floatY }}>
@@ -92,7 +92,7 @@ export default function HeroPortrait({ mx, my }) {
           <div className="float-card float-card--drift">
             <p className="float-card__label">
               <span className="float-card__pulse" aria-hidden="true" />
-              Currently
+              {portraitCopy.current}
             </p>
             <p className="float-card__title">{experience.role}</p>
             <p className="float-card__sub">{experience.org}</p>
@@ -103,8 +103,8 @@ export default function HeroPortrait({ mx, my }) {
       <motion.div className="portrait__float portrait__float--score" style={{ x: floatX, y: floatY }}>
         <motion.div {...enter(1.25, { y: -20 })}>
           <div className="float-card float-card--compact float-card--drift-alt">
-            <p className="float-card__label">B.Tech CGPA</p>
-            <p className="float-card__figure">8.3</p>
+            <p className="float-card__label">{portraitCopy.scoreLabel}</p>
+            <p className="float-card__figure">{portraitCopy.score}</p>
           </div>
         </motion.div>
       </motion.div>

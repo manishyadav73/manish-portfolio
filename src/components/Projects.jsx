@@ -1,7 +1,7 @@
 
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
-import { ferrywala, prognosai, supportingProjects } from '../data/site'
+import { projectCopy, ferrywala, prognosai, supportingProjects } from '../data/site'
 import MixPreview from './MixPreview'
 import TiltCard from './TiltCard'
 import SectionHeading from './SectionHeading'
@@ -10,7 +10,7 @@ const [ewaste, hotel] = supportingProjects
 
 function TechLine({ items }) {
   return (
-    <ul className="proj__tech" aria-label="Technologies">
+    <ul className="proj__tech" aria-label={projectCopy.tech}>
       {items.map((tech) => (
         <li key={tech}>{tech}</li>
       ))}
@@ -44,7 +44,7 @@ function FerryArt() {
           <div className="ferry__node ferry__node--core">
             <p>{api.title}</p>
             <span>{api.note}</span>
-            <b className="ferry__db">MySQL</b>
+            <b className="ferry__db">{projectCopy.db}</b>
           </div>
 
           <i className="ferry__link" />
@@ -55,7 +55,7 @@ function FerryArt() {
           </div>
         </div>
 
-        <p className="ferry__live">WebSocket order updates</p>
+        <p className="ferry__live">{projectCopy.updates}</p>
       </div>
     </div>
   )
@@ -170,9 +170,9 @@ export default function Projects() {
     <section id="projects" className="section">
       <div className="wrap">
         <SectionHeading
-          label="Projects"
-          title="Selected work."
-          description="Find a street vendor, mix two tracks or explore how sensor readings become a maintenance forecast."
+          label={projectCopy.label}
+          title={projectCopy.title}
+          description={projectCopy.description}
         />
 
         <MixPreview />
@@ -206,7 +206,7 @@ export default function Projects() {
                 rel="noopener noreferrer"
                 className="proj__link"
               >
-                View on GitHub
+                {projectCopy.github}
                 <span aria-hidden="true">
                   <ArrowUpRight size={16} strokeWidth={2.2} />
                 </span>
@@ -218,7 +218,7 @@ export default function Projects() {
                 rel="noopener noreferrer"
                 className="proj__link"
               >
-                Live Demo
+                {projectCopy.live}
                 <span aria-hidden="true">
                   <ArrowUpRight size={16} strokeWidth={2.2} />
                 </span>
@@ -232,7 +232,7 @@ export default function Projects() {
             <div className="proj__body">
               <ProjectHead
                 index={ewaste.index}
-                kind="Operations tool"
+                kind={projectCopy.operations}
               />
 
               <h3 className="proj__name proj__name--sm">
@@ -251,7 +251,7 @@ export default function Projects() {
             <div className="proj__body">
               <ProjectHead
                 index={hotel.index}
-                kind="Booking system"
+                kind={projectCopy.booking}
               />
 
               <h3 className="proj__name proj__name--sm">

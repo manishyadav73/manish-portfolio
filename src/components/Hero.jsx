@@ -1,6 +1,6 @@
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
-import { heroStack, profile } from '../data/site'
+import { heroCopy, heroStack, profile } from '../data/site'
 import { easeOut } from '../lib/motion'
 import HeroPortrait from './HeroPortrait'
 import Magnetic from './Magnetic'
@@ -21,7 +21,7 @@ function Line({ text, start = 0, stop = false, delay, reduced }) {
             {char}
           </span>
         ))}
-        {stop ? <span className="hero__stop">.</span> : null}
+        {stop ? <span className="hero__stop">{heroCopy.stop}</span> : null}
       </motion.span>
     </span>
   )
@@ -50,7 +50,7 @@ export default function Hero() {
         <div className="hero__copy">
           <motion.p {...fade(0.15)} className="eyebrow">
             <span className="eyebrow__dot" aria-hidden="true" />
-            Full-stack developer · Chennai
+            {heroCopy.eyebrow}
           </motion.p>
 
           <h1 className="hero__title">
@@ -74,7 +74,7 @@ export default function Hero() {
           <motion.div {...fade(0.9)} className="hero__cta">
             <Magnetic>
               <a href="#projects" className="btn btn--solid">
-                Explore my work
+                {heroCopy.work}
                 <span className="btn__icon" aria-hidden="true">
                   <ArrowUpRight size={15} strokeWidth={2.4} />
                 </span>
@@ -82,7 +82,7 @@ export default function Hero() {
             </Magnetic>
             <Magnetic>
               <a href="#contact" className="btn btn--line">
-                Let&apos;s connect
+                {heroCopy.connect}
               </a>
             </Magnetic>
           </motion.div>
@@ -94,13 +94,13 @@ export default function Hero() {
       </div>
 
       <motion.div {...fade(1.3)} className="wrap hero__foot">
-        <ul className="hero__stack" aria-label="Main technologies">
+        <ul className="hero__stack" aria-label={heroCopy.technologies}>
           {heroStack.map((tech) => (
             <li key={tech}>{tech}</li>
           ))}
         </ul>
         <a href="#projects" className="hero__scroll">
-          <span>Selected work</span>
+          <span>{heroCopy.selected}</span>
           <i aria-hidden="true" />
         </a>
       </motion.div>

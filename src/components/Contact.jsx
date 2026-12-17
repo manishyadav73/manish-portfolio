@@ -1,18 +1,18 @@
 import { ArrowUpRight, Mail } from 'lucide-react'
-import { profile } from '../data/site'
+import { contactCopy, profile } from '../data/site'
 import Reveal from './Reveal'
 import { GitHubIcon, InstagramIcon, LinkedInIcon } from './SocialIcons'
 
 const channels = [
   profile.email && {
-    label: 'Email',
+    label: contactCopy.email,
     value: profile.email,
     href: `mailto:${profile.email}`,
     icon: Mail,
   },
-  { label: 'GitHub', value: 'View my projects', href: profile.github, icon: GitHubIcon, external: true },
-  { label: 'LinkedIn', value: 'Connect with me', href: profile.linkedin, icon: LinkedInIcon, external: true },
-  { label: 'Instagram', value: 'Follow me', href: profile.instagram, icon: InstagramIcon, external: true },
+  { label: contactCopy.github, value: contactCopy.projects, href: profile.github, icon: GitHubIcon, external: true },
+  { label: contactCopy.linkedin, value: contactCopy.connect, href: profile.linkedin, icon: LinkedInIcon, external: true },
+  { label: contactCopy.instagram, value: contactCopy.follow, href: profile.instagram, icon: InstagramIcon, external: true },
 ].filter(Boolean)
 
 export default function Contact() {
@@ -24,11 +24,10 @@ export default function Contact() {
           <div className="contact__grid grid12">
             <div className="contact__lead">
               <Reveal as="h2" className="contact__title">
-                Let&apos;s build something useful.
+                {contactCopy.title}
               </Reveal>
               <Reveal as="p" className="contact__text" delay={0.08}>
-                I&apos;m open to software development opportunities, internships, collaborations, and
-                interesting technical projects.
+                {contactCopy.note}
               </Reveal>
             </div>
 
