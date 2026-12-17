@@ -1,5 +1,7 @@
 import { mixCopy } from '../data/site'
 import { useState } from 'react'
+import SoundStall from './SoundStall'
+import ShopShutter from './ShopShutter'
 import './MixPreview.css'
 
 const decks = [
@@ -33,8 +35,10 @@ export default function MixPreview() {
         <h3>{mixCopy.name}</h3>
         <p>{mixCopy.description}</p>
         <ul aria-label={mixCopy.techLabel}><li>{mixCopy.spring}</li><li>{mixCopy.api}</li><li>{mixCopy.react}</li><li>{mixCopy.postgres}</li></ul>
+        <SoundStall/>
       </div>
       <div className="mix-console">
+        <ShopShutter/>
         <div className="mix-label"><strong>{mixCopy.preview}</strong><span>{mixCopy.demo}</span></div>
         <div className="mix-decks">{decks.map((deck, index) => <Deck key={deck.label} {...deck} gain={gains[index]} />)}</div>
         <label htmlFor="crossfade">{mixCopy.crossfader}</label>
