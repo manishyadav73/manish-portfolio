@@ -1,67 +1,25 @@
-import { aboutCopy, aboutBlocks, aboutFocus, aboutStats, heroStack } from '../data/site'
-import CountUp from './CountUp'
-import Reveal from './Reveal'
+import { aboutBlocks, aboutCopy, aboutFocus, aboutStats, heroStack, profile } from '../data/site'
 import SectionHeading from './SectionHeading'
+import '../styles/about.css'
 
 export default function About() {
-  return (
-    <section id="about" className="section">
-      <div className="wrap">
-        <SectionHeading label={aboutCopy.label} title={aboutCopy.title} />
-
-        <div className="about grid12">
-          <Reveal as="ul" className="about__stats" aria-label={aboutCopy.highlights}>
-            {aboutStats.map((stat) => (
-              <li key={stat.label} className="stat">
-                <p className="stat__value">
-                  <CountUp value={stat.value} />
-                </p>
-                <div>
-                  <p className="stat__label">{stat.label}</p>
-                  <p className="stat__note">{stat.note}</p>
-                </div>
-              </li>
-            ))}
-          </Reveal>
-
-          <div className="about__body">
-            <Reveal as="p" className="about__lead">
-              {aboutCopy.lead}
-            </Reveal>
-
-            <div className="about__blocks">
-              {aboutBlocks.map((block, index) => (
-                <Reveal key={block.title} delay={index * 0.08} className="about__block">
-                  <h3>{block.title}</h3>
-                  <p>{block.text}</p>
-                </Reveal>
-              ))}
-            </div>
-
-            <Reveal className="about__stack">
-              <h3>{aboutCopy.stack}</h3>
-              <ul>
-                {heroStack.map((tech) => (
-                  <li key={tech}>{tech}</li>
-                ))}
-              </ul>
-            </Reveal>
-
-            <Reveal className="about__focus">
-              <h3>{aboutCopy.focus}</h3>
-              <ul>
-                {aboutFocus.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </Reveal>
-
-            <Reveal as="p" className="about__close">
-              {aboutCopy.close}
-            </Reveal>
-          </div>
+  return <section id="about" className="section about"><div className="wrap">
+    <SectionHeading label={aboutCopy.label} title={aboutCopy.title}/>
+    <div className="about-layout">
+      <aside className="about-register">
+        <div className="register-head"><strong>{profile.role}</strong><span>{profile.location}</span></div>
+        <ul aria-label={aboutCopy.highlights}>{aboutStats.map(stat =>
+          <li key={stat.label}><strong>{stat.value}</strong><div><h3>{stat.label}</h3><p>{stat.note}</p></div></li>)}</ul>
+      </aside>
+      <div className="about-copy">
+        <p className="about-lead">{aboutCopy.lead}</p>
+        {aboutBlocks.map(block => <div key={block.title}><h3>{block.title}</h3><p>{block.text}</p></div>)}
+        <div className="about-lists">
+          {[[aboutCopy.stack,heroStack],[aboutCopy.focus,aboutFocus]].map(([title,items]) =>
+            <div key={title}><h3>{title}</h3><ul>{items.map(item => <li key={item}>{item}</li>)}</ul></div>)}
         </div>
+        <p className="about-close">{aboutCopy.close}</p>
       </div>
-    </section>
-  )
+    </div>
+  </div></section>
 }
