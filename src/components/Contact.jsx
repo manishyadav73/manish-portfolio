@@ -1,3 +1,5 @@
+import PostBox from './PostBox'
+import '../styles/contact.css'
 import { ArrowUpRight, Mail } from 'lucide-react'
 import { contactCopy, profile } from '../data/site'
 import Reveal from './Reveal'
@@ -20,9 +22,8 @@ export default function Contact() {
     <section id="contact" className="contact-wrap">
       <div className="wrap">
         <div className="contact">
-          <span className="contact__glow" aria-hidden="true" />
-          <div className="contact__grid grid12">
             <div className="contact__lead">
+              <PostBox/>
               <Reveal as="h2" className="contact__title">
                 {contactCopy.title}
               </Reveal>
@@ -57,7 +58,6 @@ export default function Contact() {
                 )
               })}
             </Reveal>
-          </div>
         </div>
       </div>
     </section>
