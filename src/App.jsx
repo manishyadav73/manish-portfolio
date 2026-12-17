@@ -8,21 +8,17 @@ import Skills from './components/Skills'
 import Achievements from './components/Achievements'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import Marquee from './components/Marquee'
-import { heroStack } from './data/site'
-
-const marqueeItems = [...heroStack, 'REST APIs', 'Python']
+import { appCopy } from './data/site'
 
 function App() {
   return (
     <div id="top" className="app">
       <a href="#projects" className="skip-link">
-        Skip to projects
+        {appCopy.skip}
       </a>
       <Navbar />
       <main>
         <Hero />
-        <Marquee items={marqueeItems} />
         <Projects />
         <About />
         <Experience />

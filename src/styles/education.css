@@ -1,0 +1,106 @@
+.route {
+  background: #e1e5ce url('/paper-grain.png');
+  border-block: 2px solid #87937d;
+}
+.route-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.route-bus {
+  width: clamp(85px, 13vw, 155px);
+  margin-bottom: 2rem;
+}
+.route-stops {
+  display: grid;
+  margin-left: 0.6rem;
+  border-left: 3px solid var(--green);
+}
+.route-stops li {
+  position: relative;
+  padding: 0 0 1.5rem 1.5rem;
+}
+.route-stops li:last-child {
+  padding-bottom: 0;
+}
+.route-stops li::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: 0.55rem;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid var(--green);
+  box-shadow: 0 0 0 3px #e1e5ce;
+}
+.stop-plaque {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font: 700 1rem var(--sign);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.stop-period {
+  background: var(--green);
+  color: var(--paper);
+  padding: 0.22rem 0.75rem;
+  border: 2px solid var(--green);
+  outline: 1px solid #b9c19e;
+  outline-offset: -4px;
+}
+.stop-plaque span {
+  color: #774127;
+}
+.stop-details {
+  padding: 0.7rem 0;
+}
+.stop-details h3 {
+  font: 700 1.5rem/1.1 var(--sign);
+  margin: 0.17em 0 0.3em;
+}
+.stop-details p {
+  font-size: 0.93rem;
+  max-width: 37ch;
+}
+.stop-details small,
+.stop-score {
+  font: 700 0.95rem var(--sign);
+  color: #485544;
+}
+.stop-score b {
+  font: 700 1.65rem/1 var(--display);
+  color: var(--red);
+  margin-right: 0.25em;
+}
+@media (min-width: 750px) {
+  .route-stops {
+    grid-template-columns: 0.94fr 1fr 1.25fr;
+    gap: 1.25rem;
+    border-left: 0;
+    border-top: 3px solid var(--green);
+    margin: 0.5rem 0 0;
+  }
+  .route-stops li {
+    padding: 1.5rem 1rem 0 0;
+  }
+  .route-stops li::before {
+    top: -9px;
+    left: 0;
+  }
+}
+@media (max-width: 500px) {
+  .route-head {
+    align-items: start;
+  }
+  .route-head .sec-head__title {
+    font-size: 2.45rem;
+  }
+  .route-bus {
+    width: 72px;
+    margin-top: 1.75rem;
+  }
+}
