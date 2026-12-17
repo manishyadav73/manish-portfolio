@@ -1,10 +1,11 @@
+import '../styles/award.css'
 import { awardCopy } from '../data/site'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 
 export default function Achievements() {
   return (
-    <section id="achievements" className="section section--tint">
+    <section id="achievements" className="section award-wall">
       <div className="wrap">
         <SectionHeading
           label={awardCopy.label}
@@ -30,13 +31,14 @@ export default function Achievements() {
           </Reveal>
 
           <Reveal className="award__media" delay={0.08}>
-            <figure>
+            <figure><a href={awardCopy.image} target="_blank" rel="noreferrer">
               <img
                 src={awardCopy.image}
                 alt={awardCopy.alt}
+                width={1756} height={1243}
                 loading="lazy"
               />
-            </figure>
+            </a></figure>
           </Reveal>
         </div>
       </div>
