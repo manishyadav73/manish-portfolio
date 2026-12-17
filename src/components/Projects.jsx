@@ -1,3 +1,4 @@
+import { StreetScene } from '../motion/StreetScene'
 import { ArrowUpRight } from 'lucide-react'
 import { ferrywala, projectCopy, prognosai, supportingProjects } from '../data/site'
 import MixPreview from './MixPreview'
@@ -62,7 +63,7 @@ export default function Projects() {
         <MixPreview />
         <div className="shop-row">
           <Shop project={ferrywala} kind={ferrywala.kind} id="ferrywala">
-            <FerryWindow />
+            <StreetScene kind="ferrywala"><FerryWindow /></StreetScene>
           </Shop>
           <Shop project={scrap} kind={projectCopy.operations} id="ewaste">
             <CounterWindow />
@@ -71,7 +72,7 @@ export default function Projects() {
             <CounterWindow hotel />
           </Shop>
           <Shop project={prognosai} kind={prognosai.kind} id="prognosai">
-            <GaugeWindow />
+            <StreetScene kind="prognosai"><GaugeWindow /></StreetScene>
           </Shop>
         </div>
       </div>

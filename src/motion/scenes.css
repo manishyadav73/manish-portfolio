@@ -1,0 +1,16 @@
+.story-run{position:relative;min-width:0;background:#ded4b5 url('/paper-grain.png')}
+.story-pin{position:relative;background:#e4d9bb;isolation:isolate}
+.panorama{height:44px;overflow:hidden;background:#dbd2b5;border-bottom:1px solid #a39677}
+.passing-street{display:block;width:126%;height:100%;max-width:none;object-fit:cover;object-position:50% 55%}
+.story-pin .ferry-window{display:block;background-image:url('/paper-grain.png')}
+@media(min-height:610px) and (prefers-reduced-motion:no-preference){
+  .story-run{padding-bottom:clamp(140px,27svh,270px)}
+  .story-pin{position:sticky;top:86px}
+}
+@media(min-width:780px){
+  .shop-row>.shop-ferrywala,.shop-row>.shop-prognosai{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr)}
+  .shop-row>.shop-ferrywala>.shop-sign,.shop-row>.shop-prognosai>.shop-sign{grid-column:1/-1}
+  .shop-row .shop-ferrywala .dispatch{padding-top:1rem}
+  .story-run{border-right:1px solid #aa9a78}
+}
+@media(max-height:609px),(prefers-reduced-motion:reduce){.story-run{padding-bottom:0}.story-pin{position:relative;top:auto}}
