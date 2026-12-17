@@ -1,6 +1,69 @@
-.experience .xp{position:relative;padding:clamp(1.3rem,3.2vw,3.2rem);background:var(--paper) url('/paper-grain.png');border:1px solid #ac9d7e;border-left:8px solid var(--red);box-shadow:3px 4px #c6b89e;display:grid;gap:1.25rem}
-.xp__kind{display:inline-block;color:var(--red);border:3px double var(--red);padding:.13rem .8rem;font:700 1.1rem var(--sign);letter-spacing:.09em;text-transform:uppercase;transform:rotate(-4deg);margin:1.4rem 0 .7rem}
-.xp__role{font:700 1.35rem var(--sign)}.xp__org{font-size:clamp(2.4rem,4.3vw,4.1rem);margin-top:.05em}.xp__summary{font-size:1.07rem;max-width:64ch;margin:.7rem 0 1.3rem}
-.xp__cols{display:grid;gap:1.2rem;border-top:1px solid var(--line);padding-top:1.15rem}
-.xp__col h3{font:700 1.4rem var(--sign);color:var(--red)}.xp__col li{position:relative;padding-left:1rem;margin-top:.55rem;font-size:.94rem}.xp__col li::before{content:'';position:absolute;left:0;top:.65em;width:5px;height:5px;background:#8c603d;transform:rotate(45deg)}
-@media(min-width:850px){.experience .xp{grid-template-columns:1fr 3fr;gap:5%}.xp__cols{grid-template-columns:1fr 1fr;gap:2rem}}
+.experience .xp {
+  position: relative;
+  padding: clamp(1.3rem, 3.2vw, 3.2rem);
+  background: var(--paper) url('/paper-grain.png');
+  border: 1px solid #ac9d7e;
+  border-left: 8px solid var(--red);
+  box-shadow: 3px 4px #c6b89e;
+  display: grid;
+  gap: 1.25rem;
+}
+.xp__kind {
+  display: inline-block;
+  color: var(--red);
+  border: 3px double var(--red);
+  padding: 0.13rem 0.8rem;
+  font: 700 1.1rem var(--sign);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+  margin: 1.4rem 0 0.7rem;
+}
+.xp__role {
+  font: 700 1.35rem var(--sign);
+}
+.xp__org {
+  font-size: clamp(2.4rem, 4.3vw, 4.1rem);
+  margin-top: 0.05em;
+}
+.xp__summary {
+  font-size: 1.07rem;
+  max-width: 64ch;
+  margin: 0.7rem 0 1.3rem;
+}
+.xp__cols {
+  display: grid;
+  gap: 1.2rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.15rem;
+}
+.xp__col h3 {
+  font: 700 1.4rem var(--sign);
+  color: var(--red);
+}
+.xp__col li {
+  position: relative;
+  padding-left: 1rem;
+  margin-top: 0.55rem;
+  font-size: 0.94rem;
+}
+.xp__col li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 5px;
+  height: 5px;
+  background: #8c603d;
+  transform: rotate(45deg);
+}
+@media (min-width: 850px) {
+  .experience .xp {
+    grid-template-columns: 1fr 3fr;
+    gap: 5%;
+  }
+  .xp__cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}

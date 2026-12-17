@@ -10,7 +10,6 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import { appCopy } from './data/site'
 
-
 function App() {
   return (
     <div id="top" className="app">

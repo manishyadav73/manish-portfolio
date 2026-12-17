@@ -7,7 +7,10 @@ export default function Footer() {
       <div className="wrap footer__bar">
         <p>{footerCopy.copyright}</p>
         <p>{footerCopy.built}</p>
-        <a href="#top">{footerCopy.top}<ArrowUp size={15}/></a>
+        <a href="#top">
+          {footerCopy.top}
+          <ArrowUp size={15} />
+        </a>
       </div>
     </footer>
   )

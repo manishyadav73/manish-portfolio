@@ -5,7 +5,11 @@ import tailwindcss from '@tailwindcss/vite'
 import { pageMeta } from './src/data/site.js'
 
 function escapeHtml(value) {
-  return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
 }
 
 export default defineConfig({
@@ -15,7 +19,8 @@ export default defineConfig({
     {
       name: 'portfolio-metadata',
       transformIndexHtml(html) {
-        return html.replace('__PORTFOLIO_TITLE__', escapeHtml(pageMeta.title))
+        return html
+          .replace('__PORTFOLIO_TITLE__', escapeHtml(pageMeta.title))
           .replace('__PORTFOLIO_DESCRIPTION__', escapeHtml(pageMeta.description))
       },
     },
