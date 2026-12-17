@@ -153,25 +153,9 @@
 .dispatch-customer button {
   margin-top: 0.2rem;
 }
-.dispatch::after {
-  position: absolute;
-  content: "";
-  bottom: 0.8rem;
-  left: 15%;
-  right: 15%;
-  border-top: 2px dashed #8b7d5e;
-}
-.order-slip {
-  position: absolute;
-  bottom: 0.45rem;
-  width: 22px;
-  height: 19px;
-  background: var(--paper);
-  border: 1px solid var(--green);
-  color: var(--green);
-  font: bold 12px/18px sans-serif;
-  z-index: 1;
-}
+.order-wire{width:100%;height:62px;display:block}
+.wire-ticket,.wire-pulse,.accepted-stamp{opacity:0}
+.ferry-window .dispatch{padding-bottom:.1rem}
 .window-caption {
   background: #e8c777;
   text-align: center;

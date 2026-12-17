@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import OrderWire from '../motion/OrderWire'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { ferrywala, mixCopy, projectCopy, prognosai, supportingProjects } from '../data/site'
 import { Pushcart } from './StreetArt'
@@ -7,7 +7,6 @@ import ShopShutter from './ShopShutter'
 
 export function FerryWindow() {
   const [order, setOrder] = useState(0)
-  const reduced = useReducedMotion()
   const [vendor, api, customer] = ferrywala.nodes
   return (
     <div className="shop-window ferry-window">
@@ -33,19 +32,8 @@ export function FerryWindow() {
             <ArrowUpRight size={15} />
           </button>
         </div>
-        {order > 0 && (
-          <motion.span
-            key={order}
-            aria-hidden="true"
-            className="order-slip"
-            initial={reduced ? false : { left: '87%', rotate: 8 }}
-            animate={{ left: '13%', rotate: -6 }}
-            transition={{ duration: reduced ? 0 : 0.95, ease: 'easeInOut' }}
-          >
-            ✓
-          </motion.span>
-        )}
       </div>
+      <OrderWire order={order} />
       <p className="window-caption">{projectCopy.updates}</p>
       <span id="dispatch-demo" className="sr-only">
         {mixCopy.demo}
