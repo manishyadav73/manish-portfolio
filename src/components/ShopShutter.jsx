@@ -1,16 +1,18 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef } from 'react'
+import { useMotionView, useQuietMotion } from '../motion/useMotionView'
 
 export default function ShopShutter() {
-  const reduced = useReducedMotion()
-  if (reduced) return null
-  return (
-    <motion.div
-      aria-hidden="true"
-      className="shop-shutter"
-      initial={{ scaleY: 1 }}
-      whileInView={{ scaleY: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.65, ease: [0.32, 0.06, 0.19, 1] }}
-    />
-  )
+  const root=useRef(null)
+  const awake=useMotionView(root)
+  const quiet=useQuietMotion()
+  const opened=useRef(false)
+  useEffect(()=>{
+    const shutter=root.current
+    if(quiet || opened.current) { shutter.style.transform='scaleY(0)'; return }
+    if(!awake) return
+    opened.current=true
+    const animation=shutter.animate([{transform:'scaleY(1)'},{transform:'scaleY(.045)',offset:.8},{transform:'scaleY(.068)',offset:.9},{transform:'scaleY(0)'}],{duration:590,easing:'cubic-bezier(.35,.05,.17,1)',fill:'both'})
+    return ()=>{animation.cancel();shutter.style.transform='scaleY(0)'}
+  },[awake,quiet])
+  return <div ref={root} aria-hidden="true" className="shop-shutter"/>
 }
