@@ -8,8 +8,7 @@ import Skills from './components/Skills'
 import Achievements from './components/Achievements'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import Marquee from './components/Marquee'
-import { appCopy, marqueeItems } from './data/site'
+import { appCopy } from './data/site'
 
 
 function App() {
@@ -21,7 +20,6 @@ function App() {
       <Navbar />
       <main>
         <Hero />
-        <Marquee items={marqueeItems} />
         <Projects />
         <About />
         <Experience />
