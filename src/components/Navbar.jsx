@@ -1,143 +1,77 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { Menu, X } from 'lucide-react'
 import { navCopy, navLinks, profile } from '../data/site'
-import { easeOut } from '../lib/motion'
 import { GitHubIcon, LinkedInIcon } from './SocialIcons'
+import { Pushcart } from './StreetArt'
+import '../styles/navigation.css'
 
-function useActiveSection(ids) {
-  const [active, setActive] = useState('')
-
-  useEffect(() => {
-    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean)
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id)
-        })
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    )
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
-  }, [ids])
-
-  return active
+function CartProgress() {
+  const reduced = useReducedMotion()
+  const { scrollYProgress } = useScroll()
+  const position = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
+  const turn = useTransform(scrollYProgress, [0, 1], [0, 2160])
+  return <div className="cart-rail" aria-hidden="true">
+    <motion.i style={{ scaleX: reduced ? 0 : scrollYProgress }}/>
+    <motion.div className="cart-track" style={{ x: reduced ? 0 : position }}>
+      <Pushcart className="rail-cart" turn={reduced ? 0 : turn} compact/>
+    </motion.div>
+  </div>
 }
 
-const sectionIds = navLinks.map((link) => link.href.slice(1))
-
 export default function Navbar() {
-  const reduced = useReducedMotion()
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const active = useActiveSection(sectionIds)
-  const { scrollYProgress } = useScroll()
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.3 })
-
+  const [active, setActive] = useState('')
+  const toggle = useRef(null)
+  const header = useRef(null)
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id)
+    }, {rootMargin:'0px 0px -65% 0px'})
+    for (const {href} of navLinks) observer.observe(document.querySelector(href))
+    const desktop = window.matchMedia('(min-width: 900px)')
+    const close = () => setOpen(false)
+    desktop.addEventListener('change', close)
+    return () => { observer.disconnect(); desktop.removeEventListener('change', close) }
   }, [])
-
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-    const onKey = (event) => {
-      if (event.key === 'Escape') setOpen(false)
+    if (!open) return
+    function dismiss(event) {
+      if (event.key === 'Escape') { setOpen(false); toggle.current?.focus() }
     }
-    window.addEventListener('keydown', onKey)
+    function clickAway(event) {
+      if (!header.current?.contains(event.target)) setOpen(false)
+    }
+    document.addEventListener('keydown', dismiss)
+    document.addEventListener('pointerdown', clickAway)
     return () => {
-      document.body.style.overflow = ''
-      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('keydown', dismiss)
+      document.removeEventListener('pointerdown', clickAway)
     }
   }, [open])
-
-  return (
-    <>
-    <motion.header
-      initial={reduced ? { opacity: 0 } : { y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: easeOut, delay: 0.1 }}
-      className={`nav${scrolled || open ? ' nav--solid' : ''}`}
-    >
-      <nav className="wrap nav__bar" aria-label={navCopy.primary}>
-        <a href="#top" className="nav__brand" onClick={() => setOpen(false)}>
-          {navCopy.brand}<span>{navCopy.suffix}</span>
-        </a>
-
-        <ul className="nav__links">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className={`nav__link${active === link.href.slice(1) ? ' is-active' : ''}`}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="nav__end">
-          <a href={profile.github} target="_blank" rel="noreferrer" className="nav__github">
-            <GitHubIcon size={15} />
-            {navCopy.github}
-          </a>
-          <button
-            type="button"
-            className={`nav__toggle${open ? ' is-open' : ''}`}
-            aria-label={open ? navCopy.closeMenu : navCopy.openMenu}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen((value) => !value)}
-          >
-            <span className="nav__toggle-text">{open ? navCopy.close : navCopy.menu}</span>
-            <span className="nav__toggle-bars" aria-hidden="true">
-              <i />
-              <i />
-            </span>
-          </button>
-        </div>
-      </nav>
-      {reduced ? null : <motion.i className="nav__progress" style={{ scaleX: progress }} aria-hidden="true" />}
-    </motion.header>
-
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            id="mobile-menu"
-            className="sheet"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-          >
-            <ul className="sheet__links">
-              {navLinks.map((link, index) => (
-                <motion.li
-                  key={link.href}
-                  initial={reduced ? false : { opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, ease: easeOut, delay: reduced ? 0 : 0.06 + index * 0.05 }}
-                >
-                  <a href={link.href} onClick={() => setOpen(false)}>
-                    {link.label}
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
-            <div className="sheet__foot">
-              <a href={profile.github} target="_blank" rel="noreferrer">
-                <GitHubIcon size={16} /> {navCopy.github}
-              </a>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer">
-                <LinkedInIcon size={16} /> {navCopy.linkedin}
-              </a>
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-    </>
-  )
+  const links = navLinks.map(link => <li key={link.href}><a href={link.href}
+    aria-current={active === link.href.slice(1) ? 'location' : undefined}
+    onClick={() => setOpen(false)}>{link.label}</a></li>)
+  return <header className="street-nav" ref={header} onBlur={event => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+  }}>
+    <nav className="wrap nav-bar" aria-label={navCopy.primary}>
+      <a className="wordmark" href="#top" onClick={() => setOpen(false)}>
+        <svg viewBox="0 0 36 36" width="36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="4" fill="#9a3c29"/><path d="M5 30V6h5l8 13 8-13h5v24h-5V15l-8 13-8-13v15Z" fill="#f4ecd9"/></svg>
+        <span>{navCopy.brand}<em>{navCopy.suffix}</em></span>
+      </a>
+      <ul className="nav-links">{links}</ul>
+      <a href={profile.github} className="nav-git" target="_blank" rel="noreferrer"><GitHubIcon/>{navCopy.github}</a>
+      <button ref={toggle} type="button" className="menu-button" aria-expanded={open} aria-controls="mobile-menu"
+        aria-label={open ? navCopy.closeMenu : navCopy.openMenu} onClick={() => setOpen(!open)}>
+        {open ? navCopy.close : navCopy.menu}{open ? <X size={18}/> : <Menu size={18}/>}
+      </button>
+      <div id="mobile-menu" className="mobile-menu" hidden={!open}>
+        <ul>{links}</ul>
+        <div><a href={profile.github} target="_blank" rel="noreferrer"><GitHubIcon/>{navCopy.github}</a>
+        <a href={profile.linkedin} target="_blank" rel="noreferrer"><LinkedInIcon/>{navCopy.linkedin}</a></div>
+      </div>
+    </nav>
+    <CartProgress/>
+  </header>
 }
