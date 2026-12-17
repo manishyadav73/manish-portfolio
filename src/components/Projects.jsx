@@ -1,3 +1,4 @@
+import { ShopLights } from '../motion/StreetLights'
 import { StreetScene } from '../motion/StreetScene'
 import { ArrowUpRight } from 'lucide-react'
 import { ferrywala, projectCopy, prognosai, supportingProjects } from '../data/site'
@@ -10,6 +11,7 @@ function Shop({ project, kind, id, children }) {
   return (
     <article className={`shop shop-${id}`} id={id}>
       <header className="shop-sign">
+        <ShopLights index={Number(project.index)}/>
         <p>
           <span>{project.index}</span>
           {kind}

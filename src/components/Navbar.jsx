@@ -1,3 +1,4 @@
+import { NightSwitch } from '../motion/StreetLights'
 import { useEffect, useRef, useState } from 'react'
 import TravelCart from '../motion/TravelCart'
 import { Menu, X } from 'lucide-react'
@@ -75,6 +76,7 @@ export default function Navbar() {
           </span>
         </a>
         <ul className="nav-links">{links}</ul>
+        <NightSwitch/>
         <a href={profile.github} className="nav-git" target="_blank" rel="noreferrer">
           <GitHubIcon />
           {navCopy.github}

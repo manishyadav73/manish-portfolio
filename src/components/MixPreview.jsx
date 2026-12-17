@@ -1,3 +1,4 @@
+import { ShopLights } from '../motion/StreetLights'
 import { mixCopy } from '../data/site'
 import { useRef, useState } from 'react'
 import { useMotionView, useQuietMotion } from '../motion/useMotionView'
@@ -44,6 +45,7 @@ export default function MixPreview() {
 
   return (
     <article ref={root} data-playing={awake && !quiet} className="mix-feature" id="dj-nova">
+      <ShopLights/>
       <div className="mix-copy">
         <p className="mix-kicker">
           <span aria-hidden="true">{mixCopy.disc}</span> {mixCopy.kicker}
