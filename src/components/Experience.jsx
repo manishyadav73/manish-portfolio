@@ -1,9 +1,10 @@
+import '../styles/experience.css'
 import { experienceCopy, experience } from '../data/site'
 import Reveal from './Reveal'
 
 export default function Experience() {
   return (
-    <section id="experience" className="section">
+    <section id="experience" className="section experience">
       <div className="wrap">
         <div className="xp grid12">
           <Reveal className="xp__meta">
