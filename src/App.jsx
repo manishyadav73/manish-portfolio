@@ -29,7 +29,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
-      <InkPointer/>
+      <InkPointer />
     </div>
   )
 }

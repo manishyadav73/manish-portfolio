@@ -12,7 +12,10 @@ const decks = [
 
 function Deck({ label, offset, gain }) {
   return (
-    <div className="mix-deck" style={{'--gain':gain,'--pulse-length':offset===1?'1.18s':'1.31s'}}>
+    <div
+      className="mix-deck"
+      style={{ '--gain': gain, '--pulse-length': offset === 1 ? '1.18s' : '1.31s' }}
+    >
       <div className="mix-readout">
         <span>
           {mixCopy.deck} {label}
@@ -22,30 +25,35 @@ function Deck({ label, offset, gain }) {
           {mixCopy.percent}
         </output>
       </div>
-      <div className="vu-light" aria-hidden="true"><i/></div>
+      <div className="vu-light" aria-hidden="true">
+        <i />
+      </div>
       <div className="mix-wave" aria-hidden="true">
-        {[0,1,2].map(group=><span className="wave-band" key={group} style={{'--phase':(-group*.12)+'s'}}>
-          {Array.from({length:14},(_,bar)=>{
-            const i=group*14+bar
-            const peak=Math.abs(Math.sin(i*.36+offset)*Math.cos(i*.91+offset))
-            return <i key={i} style={{height:(8+peak*92)+'%'}}/>
-          })}
-        </span>)}
+        {[0, 1, 2].map((group) => (
+          <span className="wave-band" key={group} style={{ '--phase': -group * 0.12 + 's' }}>
+            {Array.from({ length: 14 }, (_, bar) => {
+              const i = group * 14 + bar
+              const peak = Math.abs(Math.sin(i * 0.36 + offset) * Math.cos(i * 0.91 + offset))
+              return <i key={i} style={{ height: 8 + peak * 92 + '%' }} />
+            })}
+          </span>
+        ))}
       </div>
     </div>
   )
 }
 
 export default function MixPreview() {
-  const root=useRef(null)
-  const awake=useMotionView(root),quiet=useQuietMotion()
+  const root = useRef(null)
+  const awake = useMotionView(root),
+    quiet = useQuietMotion()
   const [position, setPosition] = useState(35)
   const angle = (position * Math.PI) / 200
   const gains = [Math.cos(angle), Math.sin(angle)]
 
   return (
     <article ref={root} data-playing={awake && !quiet} className="mix-feature" id="dj-nova">
-      <ShopLights/>
+      <ShopLights />
       <div className="mix-copy">
         <p className="mix-kicker">
           <span aria-hidden="true">{mixCopy.disc}</span> {mixCopy.kicker}
@@ -58,7 +66,15 @@ export default function MixPreview() {
           <li>{mixCopy.react}</li>
           <li>{mixCopy.postgres}</li>
         </ul>
-        <img className="sound-art" src="/sound-stall.svg" width="360" height="105" loading="lazy" decoding="async" alt="" />
+        <img
+          className="sound-art"
+          src="/sound-stall.svg"
+          width="360"
+          height="105"
+          loading="lazy"
+          decoding="async"
+          alt=""
+        />
       </div>
       <div className="mix-console">
         <ShopShutter />

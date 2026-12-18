@@ -1,7 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 
 const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
-const listen = callback => {
+const listen = (callback) => {
   preference.addEventListener('change', callback)
   return () => preference.removeEventListener('change', callback)
 }
@@ -21,7 +21,10 @@ export function useMotionView(ref) {
     })
     observer.observe(ref.current)
     document.addEventListener('visibilitychange', update)
-    return () => { observer.disconnect(); document.removeEventListener('visibilitychange', update) }
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', update)
+    }
   }, [ref])
   return visible
 }

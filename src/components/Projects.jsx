@@ -11,7 +11,7 @@ function Shop({ project, kind, id, children }) {
   return (
     <article className={`shop shop-${id}`} id={id}>
       <header className="shop-sign">
-        <ShopLights index={Number(project.index)}/>
+        <ShopLights index={Number(project.index)} />
         <p>
           <span>{project.index}</span>
           {kind}
@@ -65,7 +65,9 @@ export default function Projects() {
         <MixPreview />
         <div className="shop-row">
           <Shop project={ferrywala} kind={ferrywala.kind} id="ferrywala">
-            <StreetScene kind="ferrywala"><FerryWindow /></StreetScene>
+            <StreetScene kind="ferrywala">
+              <FerryWindow />
+            </StreetScene>
           </Shop>
           <Shop project={scrap} kind={projectCopy.operations} id="ewaste">
             <CounterWindow />
@@ -74,7 +76,9 @@ export default function Projects() {
             <CounterWindow hotel />
           </Shop>
           <Shop project={prognosai} kind={prognosai.kind} id="prognosai">
-            <StreetScene kind="prognosai"><GaugeWindow /></StreetScene>
+            <StreetScene kind="prognosai">
+              <GaugeWindow />
+            </StreetScene>
           </Shop>
         </div>
       </div>

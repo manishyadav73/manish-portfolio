@@ -1,17 +1,135 @@
-.sign-bay{position:relative;isolation:isolate;padding-top:14px}
-.sign-suspension{position:relative;transform-origin:47% -13px;transform:rotate(-1deg)}
-.sign-chain{position:absolute;width:7px;height:29px;left:16%;top:-22px;background:repeating-linear-gradient(0deg,#594c37 0 3px,transparent 3px 5px);border-inline:1px solid #6b5a41;transform:rotate(-5deg)}
-.right-chain{left:auto;right:15%;transform:rotate(5deg)}
-.sign-lamps{position:absolute;bottom:5px;left:16%;right:16%;display:flex;justify-content:space-between}
-.sign-lamps i{width:7px;height:7px;border-radius:50%;background:#ffe1a0;box-shadow:0 0 5px #e6b554;border:1px solid #ab8649}
-[data-opening=true] .sign-lamps i{animation:filament .19s ease-out var(--delay) both}
-@keyframes filament{from{opacity:.18;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
-.opening-shutter{position:absolute;inset:3px -3px -3px;overflow:hidden;background:repeating-linear-gradient(0deg,#506b56 0 12px,#76866d 12px 14px,#334e3e 14px 17px);border-bottom:5px solid #806039;transform-origin:top;animation:raise-shutter .74s cubic-bezier(.45,.02,.14,1) both}
-@keyframes raise-shutter{0%,8%{transform:scaleY(1)}74%{transform:scaleY(.06)}87%{transform:scaleY(.088)}100%{transform:scaleY(0)}}
-.skip-opening{position:absolute;right:3px;top:4px;z-index:2;display:grid;place-items:center;width:44px;height:44px;background:var(--paper);border:1px solid var(--ink);color:var(--ink)}
-.sign-bay[data-opening=false] .sign-suspension{animation:idle-sign 7.3s ease-in-out infinite alternate;animation-play-state:paused}
-.sign-bay[data-awake=true] .sign-suspension,.sign-bay[data-awake=true] .street-leaf{animation-play-state:running}
-@keyframes idle-sign{from{transform:rotate(-1deg)}to{transform:rotate(-.64deg)}}
-.street-leaf{position:absolute;right:-1%;bottom:-16px;width:10px;height:4px;border-radius:0 85% 0 85%;background:#a68246;opacity:.42;pointer-events:none;animation:leaf-settle 8s ease-in-out infinite alternate;animation-play-state:paused}
-@keyframes leaf-settle{0%,20%{transform:translate(-3px,-8px) rotate(-16deg)}76%,100%{transform:translate(9px,5px) rotate(17deg)}}
-@media(prefers-reduced-motion:reduce){.sign-bay *{animation:none!important}}
+.sign-bay {
+  position: relative;
+  isolation: isolate;
+  padding-top: 14px;
+}
+.sign-suspension {
+  position: relative;
+  transform-origin: 47% -13px;
+  transform: rotate(-1deg);
+}
+.sign-chain {
+  position: absolute;
+  width: 7px;
+  height: 29px;
+  left: 16%;
+  top: -22px;
+  background: repeating-linear-gradient(0deg, #594c37 0 3px, transparent 3px 5px);
+  border-inline: 1px solid #6b5a41;
+  transform: rotate(-5deg);
+}
+.right-chain {
+  left: auto;
+  right: 15%;
+  transform: rotate(5deg);
+}
+.sign-lamps {
+  position: absolute;
+  bottom: 5px;
+  left: 16%;
+  right: 16%;
+  display: flex;
+  justify-content: space-between;
+}
+.sign-lamps i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffe1a0;
+  box-shadow: 0 0 5px #e6b554;
+  border: 1px solid #ab8649;
+}
+[data-opening='true'] .sign-lamps i {
+  animation: filament 0.19s ease-out var(--delay) both;
+}
+@keyframes filament {
+  from {
+    opacity: 0.18;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.opening-shutter {
+  position: absolute;
+  inset: 3px -3px -3px;
+  overflow: hidden;
+  background: repeating-linear-gradient(0deg, #506b56 0 12px, #76866d 12px 14px, #334e3e 14px 17px);
+  border-bottom: 5px solid #806039;
+  transform-origin: top;
+  animation: raise-shutter 0.74s cubic-bezier(0.45, 0.02, 0.14, 1) both;
+}
+@keyframes raise-shutter {
+  0%,
+  8% {
+    transform: scaleY(1);
+  }
+  74% {
+    transform: scaleY(0.06);
+  }
+  87% {
+    transform: scaleY(0.088);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}
+.skip-opening {
+  position: absolute;
+  right: 3px;
+  top: 4px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+.sign-bay[data-opening='false'] .sign-suspension {
+  animation: idle-sign 7.3s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.sign-bay[data-opening='false'][data-awake='true'] .sign-suspension,
+.sign-bay[data-awake='true'] .street-leaf {
+  animation-play-state: running;
+}
+@keyframes idle-sign {
+  from {
+    transform: rotate(-1deg);
+  }
+  to {
+    transform: rotate(-0.64deg);
+  }
+}
+.sign-bay .street-leaf {
+  position: absolute;
+  right: -1%;
+  bottom: -16px;
+  width: 10px;
+  height: 4px;
+  border-radius: 0 85% 0 85%;
+  background: #a68246;
+  opacity: 0.42;
+  pointer-events: none;
+  animation: leaf-settle 8s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+@keyframes leaf-settle {
+  0%,
+  20% {
+    transform: translate(-3px, -8px) rotate(-16deg);
+  }
+  76%,
+  100% {
+    transform: translate(9px, 5px) rotate(17deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sign-bay * {
+    animation: none !important;
+  }
+}

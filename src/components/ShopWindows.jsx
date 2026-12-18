@@ -1,4 +1,4 @@
-import { lazy,Suspense,useRef,useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useMotionView } from '../motion/useMotionView'
 import OrderWire from '../motion/OrderWire'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
@@ -134,15 +134,34 @@ export function CounterWindow({ hotel = false }) {
   )
 }
 
-const GaugeInstrument=lazy(()=>import('../motion/GaugeInstrument'))
+const loadGauge = () => import('../motion/GaugeInstrument')
+const GaugeInstrument = lazy(loadGauge)
 
 export function GaugeWindow() {
-  const host=useRef(null),awake=useMotionView(host)
+  const host = useRef(null),
+    awake = useMotionView(host)
+  useEffect(() => {
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          loadGauge()
+          near.disconnect()
+        }
+      },
+      { rootMargin: '700px' },
+    )
+    near.observe(host.current)
+    return () => near.disconnect()
+  }, [])
   const [model, setModel] = useState(0)
   return (
     <div ref={host} className="shop-window gauge-window">
       <div className="instrument-mount">
-        {awake && <Suspense fallback={null}><GaugeInstrument model={model}/></Suspense>}
+        {awake && (
+          <Suspense fallback={null}>
+            <GaugeInstrument model={model} />
+          </Suspense>
+        )}
       </div>
       <div className="model-switch">
         {prognosai.models.map(([code, type, name], i) => (

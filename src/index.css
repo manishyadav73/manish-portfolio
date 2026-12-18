@@ -3,19 +3,19 @@
   font-family: Eczar;
   src: url('/fonts/eczar.woff') format('woff');
   font-weight: 700;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: Barlow Condensed;
   src: url('/fonts/barlow-condensed.woff') format('woff');
   font-weight: 700;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: DM Sans;
   src: url('/fonts/dm-sans.woff') format('woff');
   font-weight: 400;
-  font-display: swap;
+  font-display: optional;
 }
 :root {
   --cream: #f4ecd9;

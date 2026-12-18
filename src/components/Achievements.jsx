@@ -30,13 +30,17 @@ export default function Achievements() {
           <div className="award__media">
             <figure>
               <a href={awardCopy.image} target="_blank" rel="noreferrer">
-                <img
-                  src={awardCopy.image}
-                  alt={awardCopy.alt}
-                  width={1756}
-                  height={1243}
-                  loading="lazy"
-                />
+                <picture>
+                  <source type="image/webp" srcSet="/certificate-preview.webp" />
+                  <img
+                    src={awardCopy.image}
+                    alt={awardCopy.alt}
+                    width={1756}
+                    height={1243}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </a>
             </figure>
           </div>
