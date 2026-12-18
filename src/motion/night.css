@@ -100,7 +100,7 @@ main > section[data-lit-view]::before {
 [data-light='night'] main > section::before {
   opacity: 1;
 }
-[data-light='night']
+[data-ink='night']
   :is(
     .sec-head__title,
     .hero-lede,
@@ -115,7 +115,7 @@ main > section[data-lit-view]::before {
   ) {
   color: #f5ecd4;
 }
-[data-light='night']
+[data-ink='night']
   :is(
     .hero-label,
     .sec-head__label,
@@ -151,5 +151,28 @@ main > section[data-lit-view]::before {
   main > section[data-lit-view]::before,
   .night-switch svg {
     transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shop-sign {
+    transform-origin: 47% 0;
+    animation: shop-sway 9.2s ease-in-out infinite alternate;
+    animation-play-state: paused;
+  }
+  .shop-sign:has(.shop-lights[data-awake='true']) {
+    animation-play-state: running;
+  }
+  .shop:nth-child(2n) .shop-sign {
+    animation-duration: 11.1s;
+    animation-delay: -2.3s;
+  }
+  @keyframes shop-sway {
+    from {
+      transform: rotate(-0.09deg);
+    }
+    to {
+      transform: rotate(0.14deg);
+    }
   }
 }

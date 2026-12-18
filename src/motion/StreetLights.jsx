@@ -1,10 +1,11 @@
 import { motionControls } from '../data/motionControls'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
-import { useMotionView } from './useMotionView'
+import { useMotionView, useQuietMotion } from './useMotionView'
 import './night.css'
 
 export function NightSwitch() {
+  const quiet = useQuietMotion()
   const [night, setNight] = useState(() => {
     try {
       return localStorage.getItem('gali-light') === 'night'
@@ -22,13 +23,27 @@ export function NightSwitch() {
     return () => observer.disconnect()
   }, [])
   useLayoutEffect(() => {
-    document.documentElement.dataset.light = night ? 'night' : 'day'
+    const wall = document.documentElement
+    const mode = night ? 'night' : 'day'
+    const changing = wall.dataset.light && wall.dataset.light !== mode && !quiet
+    wall.dataset.light = mode
+    // Switch ink near the middle luminance of the wall, keeping type legible at dusk.
+    let timer
+    if (changing)
+      timer = setTimeout(
+        () => {
+          wall.dataset.ink = mode
+        },
+        night ? 235 : 180,
+      )
+    else wall.dataset.ink = mode
     try {
       localStorage.setItem('gali-light', night ? 'night' : 'day')
     } catch {
       /* Private storage is optional. */
     }
-  }, [night])
+    return () => clearTimeout(timer)
+  }, [night, quiet])
   return (
     <button
       type="button"
