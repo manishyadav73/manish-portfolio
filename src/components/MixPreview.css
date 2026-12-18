@@ -209,3 +209,10 @@
     display: none;
   }
 }
+
+.mix-wave .wave-band {
+  display: block;
+  width: 0;
+  min-width: 0;
+  flex: 1;
+}

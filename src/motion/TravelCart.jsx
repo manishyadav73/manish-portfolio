@@ -20,6 +20,37 @@ function itinerary() {
   const points = [0, ...shops.map((s) => Math.max(1, Math.min(end - 1, s))), end]
   return { end, points, width: document.querySelector('.cart-track').offsetWidth }
 }
+// Where supported, the compositor owns the rail, both wheels and the progress line.
+// Each pair of identical positions is the dwell interval at a real shop entrance.
+function scrollAnimations(track, bar, wheels, { points, end, width }, timeline) {
+  const stations = [{ offset: 0, distance: 0 }]
+  for (let i = 1; i < points.length - 1; i++) {
+    const stop = points[i],
+      before = Math.min(52, (stop - points[i - 1]) * 0.15),
+      after = Math.min(52, (points[i + 1] - stop) * 0.15)
+    stations.push(
+      { offset: (stop - before) / end, distance: stop / end },
+      { offset: (stop + after) / end, distance: stop / end },
+    )
+  }
+  stations.push({ offset: 1, distance: 1 })
+  function drive(node, transform) {
+    return node.animate(
+      stations.map(({ offset, distance }) => ({
+        offset,
+        transform: transform(distance),
+        easing: 'cubic-bezier(.42,0,.58,1)',
+      })),
+      { timeline, fill: 'both' },
+    )
+  }
+  const degrees = ((width / ((22 * 42) / 206)) * 180) / Math.PI
+  return [
+    drive(track, (p) => `translate3d(${p * width}px,0,0)`),
+    drive(bar, (p) => `scaleX(${p})`),
+    ...[...wheels].map((w) => drive(w, (p) => `rotate(${p * degrees}deg)`)),
+  ]
+}
 export default function TravelCart() {
   const ref = useRef(null)
   const reduced = useQuietMotion()
@@ -37,7 +68,22 @@ export default function TravelCart() {
       rest,
       bellAnimation,
       echo
-    const cleanup = watchStreet(root, itinerary, (y, { points, end, width }, t) => {
+    const timeline =
+      typeof ScrollTimeline === 'function'
+        ? new ScrollTimeline({ source: document.scrollingElement, axis: 'block' })
+        : null
+    let driven = []
+    const measure = () => {
+      const geometry = itinerary()
+      if (timeline) {
+        driven.forEach((effect) => effect.cancel())
+        driven = scrollAnimations(track, bar, wheels, geometry, timeline)
+      }
+      return geometry
+    }
+    const cleanup = watchStreet(root, measure, (y, { points, end, width }, t) => {
+      // Secondary suspension can be sampled much less often than the rolling wheels.
+      if (timeline && previousTime && t - previousTime < 48) return
       const next = points.findIndex((v) => v > y)
       const i = next === -1 ? points.length - 2 : Math.max(0, next - 1)
       const a = points[i],
@@ -49,15 +95,17 @@ export default function TravelCart() {
           (span - (i === 0 ? 0 : stop) - (i + 1 === points.length - 1 ? 0 : stop)),
       )
       const x = clamp((a + span * p) / end) * width
-      track.style.transform = `translate3d(${x}px,0,0)`
-      bar.style.transform = `scaleX(${x / Math.max(1, width)})`
+      if (!timeline) {
+        track.style.transform = `translate3d(${x}px,0,0)`
+        bar.style.transform = `scaleX(${x / Math.max(1, width)})`
+      }
       const dx = previousX === undefined ? 0 : x - previousX,
         dt = Math.max(8, t - previousTime)
       const tilt = Math.max(-7, Math.min(7, (dx / dt) * 11))
       const spokes = ((x / ((22 * 42) / 206)) * 180) / Math.PI
-      wheels.forEach((g) => (g.style.transform = `rotate(${spokes}deg)`))
+      if (!timeline) wheels.forEach((g) => (g.style.transform = `rotate(${spokes}deg)`))
       const bounce = Math.sin((spokes * Math.PI) / 60) * Math.min(1, Math.abs(tilt) / 2) * 2.8
-      body.style.transition = 'none'
+      if (!timeline) body.style.transition = 'none'
       body.style.transform = `translateY(${bounce}px) rotate(${tilt}deg)`
       clearTimeout(rest)
       rest = setTimeout(() => {
@@ -95,6 +143,7 @@ export default function TravelCart() {
     })
     return () => {
       cleanup()
+      driven.forEach((effect) => effect.cancel())
       clearTimeout(rest)
       bellAnimation?.cancel()
       echo?.cancel()

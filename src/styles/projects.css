@@ -140,7 +140,7 @@
 .dispatch small {
   font-size: 0.76rem;
 }
-.dispatch-cart svg {
+.dispatch-cart img {
   width: min(100%, 115px);
   margin: auto;
 }
@@ -299,8 +299,12 @@
     align-content: end;
     padding-top: 3rem;
   }
-  .shop-ferrywala .dispatch-cart svg {
+  .shop-ferrywala .dispatch-cart img {
     width: 100%;
     max-width: 175px;
   }
+}
+
+.dispatch-cart img {
+  height: auto;
 }

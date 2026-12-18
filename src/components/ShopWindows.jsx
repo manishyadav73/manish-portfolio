@@ -3,7 +3,6 @@ import { useMotionView } from '../motion/useMotionView'
 import OrderWire from '../motion/OrderWire'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { ferrywala, mixCopy, projectCopy, prognosai, supportingProjects } from '../data/site'
-import { Pushcart } from './StreetArt'
 import ShopShutter from './ShopShutter'
 
 export function FerryWindow() {
@@ -13,7 +12,14 @@ export function FerryWindow() {
     <div className="shop-window ferry-window">
       <div className="dispatch">
         <div className="dispatch-cart">
-          <Pushcart />
+          <img
+            src="/cart-print.svg"
+            width="206"
+            height="155"
+            loading="lazy"
+            decoding="async"
+            alt=""
+          />
           <b>{vendor.title}</b>
           <small>{vendor.note}</small>
         </div>

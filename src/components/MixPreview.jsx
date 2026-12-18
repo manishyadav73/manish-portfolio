@@ -10,6 +10,17 @@ const decks = [
   { label: mixCopy.b, offset: 4 },
 ]
 
+// The silhouette of each printed band is fixed. Only its gain and beat envelope move.
+const waveBands = decks.map(({ offset }) =>
+  [0, 1, 2].map((group) =>
+    Array.from({ length: 14 }, (_, bar) => {
+      const i = group * 14 + bar
+      const half = 4 + 46 * Math.abs(Math.sin(i * 0.36 + offset) * Math.cos(i * 0.91 + offset))
+      return `M${bar + 0.5} ${(50 - half).toFixed(1)}V${(50 + half).toFixed(1)}`
+    }).join(' '),
+  ),
+)
+
 function Deck({ label, offset, gain }) {
   return (
     <div
@@ -29,14 +40,16 @@ function Deck({ label, offset, gain }) {
         <i />
       </div>
       <div className="mix-wave" aria-hidden="true">
-        {[0, 1, 2].map((group) => (
-          <span className="wave-band" key={group} style={{ '--phase': -group * 0.12 + 's' }}>
-            {Array.from({ length: 14 }, (_, bar) => {
-              const i = group * 14 + bar
-              const peak = Math.abs(Math.sin(i * 0.36 + offset) * Math.cos(i * 0.91 + offset))
-              return <i key={i} style={{ height: 8 + peak * 92 + '%' }} />
-            })}
-          </span>
+        {waveBands[offset === 1 ? 0 : 1].map((path, group) => (
+          <svg
+            className="wave-band"
+            key={group}
+            viewBox="0 0 14 100"
+            preserveAspectRatio="none"
+            style={{ '--phase': -group * 0.12 + 's' }}
+          >
+            <path d={path} fill="none" stroke="currentColor" strokeWidth=".72" />
+          </svg>
         ))}
       </div>
     </div>

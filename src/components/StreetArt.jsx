@@ -57,33 +57,6 @@ export function Pushcart({ className = '', compact = false }) {
           strokeWidth="2"
         />
         <path d="m21 35 140 1" stroke="#a64b30" strokeWidth="2" />
-        {!compact && (
-          <g strokeWidth="1.3" stroke="#65472e">
-            {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-              <g
-                key={i}
-                transform={`translate(${34 + (i % 4) * 10 + (i > 3 ? 5 : 0)} ${i > 3 ? 79 : 85})`}
-              >
-                <circle r="5.4" fill="#cf6240" />
-                <path d="m-2-4 2 2 2-3" stroke="#485a37" />
-              </g>
-            ))}
-            {[0, 1, 2, 3, 4, 5].map((i) => (
-              <ellipse
-                key={i}
-                cx={83 + (i % 3) * 11 + (i > 2 ? 4 : 0)}
-                cy={i > 2 ? 79 : 85}
-                rx="6"
-                ry="5.5"
-                fill="#dfa62e"
-              />
-            ))}
-            <path
-              d="M113 88q-11-20-2-19l7 11q-5-19 1-20l5 19q2-23 8-18l-1 19q14-19 16-11l-11 20Z"
-              fill="#5f854a"
-            />
-          </g>
-        )}
         <path d="m19 88 136-1 30-15 13 1" stroke="#303a31" strokeWidth="5" />
         <path d="m20 90 135-2-6 22-121 3Z" fill="#226453" stroke="#2e3d33" strokeWidth="3" />
         <path d="m29 96 115-2m-111 13 111-3" stroke="#e6bc61" strokeWidth="2" />
