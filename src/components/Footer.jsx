@@ -1,10 +1,16 @@
+import { ArrowUp } from 'lucide-react'
+import '../styles/footer.css'
+import { footerCopy } from '../data/site'
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer__bar">
-        <p>© 2026 Manish Kumar</p>
-        <p>Built with React, Tailwind CSS and Framer Motion</p>
-        <a href="#top">Back to top</a>
+        <p>{footerCopy.copyright}</p>
+        <p>{footerCopy.built}</p>
+        <a href="#top">
+          {footerCopy.top}
+          <ArrowUp size={15} />
+        </a>
       </div>
     </footer>
   )

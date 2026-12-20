@@ -171,3 +171,140 @@ export const aboutBlocks = [
     text: 'I care about flow: who the user is, what the record looks like, and what happens when something fails. I would rather ship a complete, understandable product than a pile of disconnected features.',
   },
 ]
+
+export const heroCopy = {
+  eyebrow: "Full-stack developer · Chennai",
+  connect: "Let's connect",
+  technologies: "Main technologies",
+  work: "Explore my work",
+  selected: "Selected work",
+  stop: ".",
+}
+
+export const portraitCopy = {
+  alt: "Manish Kumar, final year Computer Science Engineering student",
+  year: "Class of 2027",
+  scoreLabel: "B.Tech CGPA",
+  current: "Currently",
+  zone: "IST",
+  score: "8.3",
+}
+
+export const aboutCopy = {
+  lead: "I like systems that have to work outside a demo: products with real users, real data, and a clear reason to exist. Most of my time sits between frontend, backend, databases and AI/ML, tracing an idea from interface to API to the query that holds it together.",
+  close: "I am looking for software engineering roles where I can learn, contribute and collaborate, and leave the codebase clearer than I found it.",
+  title: "Building with intent, not just syntax.",
+  focus: "Focus areas",
+  stack: "Core stack",
+  highlights: "Highlights",
+  label: "About",
+}
+
+export const projectCopy = {
+  description: "Find a street vendor, mix two tracks or explore how sensor readings become a maintenance forecast.",
+  updates: "WebSocket order updates",
+  operations: "Operations tool",
+  github: "View on GitHub",
+  title: "Selected work.",
+  booking: "Booking system",
+  tech: "Technologies",
+  live: "Live Demo",
+  label: "Projects",
+  db: "MySQL",
+}
+
+export const educationCopy = {
+  title: "From Daudnagar to Vel Tech.",
+  degree: "Bachelor of Technology",
+  label: "Education",
+}
+
+export const experienceCopy = {
+  focus: "Focus areas",
+  label: "Experience",
+  did: "What I did",
+}
+
+export const skillsCopy = {
+  note: "I focus on understanding the fundamentals behind the tools I use, while expanding my technical skill set through projects and problem solving.",
+  title: "The tools I build with.",
+  label: "Skills",
+}
+
+export const awardCopy = {
+  text: "Secured a global rank in TCS CodeVita Season XIII, demonstrating competitive programming and problem-solving skills.",
+  description: "Competitive programming and problem solving beyond academic coursework.",
+  alt: "TCS CodeVita Season XIII rank certificate",
+  event: "TCS CodeVita, Season XIII",
+  image: "/codevita-certificate.jpg",
+  competitive: "Competitive Programming",
+  problem: "Problem Solving",
+  title: "Proof of work.",
+  label: "Achievements",
+  rankLabel: "global rank",
+  algorithms: "Algorithms",
+  rank: "5606",
+}
+
+export const contactCopy = {
+  note: "I'm open to software development opportunities, internships, collaborations, and interesting technical projects.",
+  title: "Let's build something useful.",
+  projects: "View my projects",
+  connect: "Connect with me",
+  instagram: "Instagram",
+  follow: "Follow me",
+  linkedin: "LinkedIn",
+  github: "GitHub",
+  email: "Email",
+}
+
+export const navCopy = {
+  closeMenu: "Close menu",
+  openMenu: "Open menu",
+  linkedin: "LinkedIn",
+  primary: "Primary",
+  brand: "MANISH",
+  github: "GitHub",
+  close: "Close",
+  suffix: ".DEV",
+  menu: "Menu",
+}
+
+export const footerCopy = {
+  built: "Built with React, Tailwind CSS and Framer Motion",
+  copyright: "© 2026 Manish Kumar",
+  top: "Back to top",
+}
+
+export const appCopy = {
+  skip: "Skip to projects",
+}
+
+export const mixCopy = {
+  description: "I’m building an autonomous DJ that hands off between tracks. When a transition calls for a clean fade, one deck eases out as the next comes in.",
+  hint: "Move the fader to see each deck’s gain change.",
+  kicker: "Music software · In development",
+  techLabel: "DJ-NOVA technologies",
+  preview: "Transition preview",
+  spring: "Spring Boot",
+  demo: "Visual demo",
+  postgres: "PostgreSQL",
+  crossfader: "Crossfader",
+  gainA: "% deck A, ",
+  gainB: "% deck B",
+  percent: "%",
+  name: "DJ–NOVA",
+  api: "FastAPI",
+  react: "React",
+  deck: "Deck",
+  disc: "◉",
+  a: "A",
+  b: "B",
+}
+
+export const marqueeItems = [...heroStack, 'REST APIs', 'Python']
+
+export const pageMeta = {
+  "title": "Manish Kumar | Full-Stack Developer Portfolio",
+  "description": "Explore Manish Kumar’s full-stack work in Chennai, from FerryWala’s real-time vendor marketplace to DJ-NOVA and predictive maintenance with PrognosAI."
+}

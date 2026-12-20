@@ -1,43 +1,49 @@
-import Reveal from './Reveal'
+import '../styles/award.css'
+import { awardCopy } from '../data/site'
 import SectionHeading from './SectionHeading'
 
 export default function Achievements() {
   return (
-    <section id="achievements" className="section section--tint">
+    <section id="achievements" className="section award-wall">
       <div className="wrap">
         <SectionHeading
-          label="Achievements"
-          title="Proof of work."
-          description="Competitive programming and problem solving beyond academic coursework."
+          label={awardCopy.label}
+          title={awardCopy.title}
+          description={awardCopy.description}
         />
 
         <div className="award grid12">
-          <Reveal className="award__text">
-            <p className="award__event">TCS CodeVita, Season XIII</p>
+          <div className="award__text">
+            <p className="award__event">{awardCopy.event}</p>
             <p className="award__rank">
-              5606
-              <span>global rank</span>
+              {awardCopy.rank}
+              <span>{awardCopy.rankLabel}</span>
             </p>
-            <p className="award__copy">
-              Secured a global rank in TCS CodeVita Season XIII, demonstrating competitive programming and
-              problem-solving skills.
-            </p>
+            <p className="award__copy">{awardCopy.text}</p>
             <ul className="award__tags">
-              <li>Problem Solving</li>
-              <li>Algorithms</li>
-              <li>Competitive Programming</li>
+              <li>{awardCopy.problem}</li>
+              <li>{awardCopy.algorithms}</li>
+              <li>{awardCopy.competitive}</li>
             </ul>
-          </Reveal>
+          </div>
 
-          <Reveal className="award__media" delay={0.08}>
+          <div className="award__media">
             <figure>
-              <img
-                src="/codevita-certificate.jpg"
-                alt="TCS CodeVita Season XIII rank certificate"
-                loading="lazy"
-              />
+              <a href={awardCopy.image} target="_blank" rel="noreferrer">
+                <picture>
+                  <source type="image/webp" srcSet="/certificate-preview.webp" />
+                  <img
+                    src={awardCopy.image}
+                    alt={awardCopy.alt}
+                    width={1756}
+                    height={1243}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </a>
             </figure>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

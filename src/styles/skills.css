@@ -1,0 +1,78 @@
+.skill-boards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.price-board {
+  background: #305646 url('/paper-grain.png');
+  color: #fff3cf;
+  border: 3px solid #695135;
+  padding: 0.9rem;
+  box-shadow:
+    inset 0 0 0 1px #d0b87c,
+    2px 4px #b8a382;
+  transform: rotate(-0.7deg);
+}
+.price-board:nth-child(3n + 2) {
+  background-color: #904633;
+  transform: rotate(0.8deg);
+}
+.price-board:nth-child(3n) {
+  background-color: #e5bc67;
+  color: #373b2c;
+}
+.price-board h3 {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid currentColor;
+  padding: 0 0 0.25rem;
+  font: 700 clamp(1.4rem, 2.4vw, 2rem)/1.15 var(--sign);
+  letter-spacing: 0.015em;
+}
+.price-board h3 span {
+  font: 700 0.92rem var(--sign);
+  border: 1px solid currentColor;
+  padding: 0 0.35rem;
+  transform: rotate(4deg);
+}
+.price-board li {
+  padding: 0.26rem 0;
+  border-bottom: 1px dashed #e4d9b24d;
+  font-size: 0.95rem;
+}
+.price-board:nth-child(3n) li {
+  border-color: #6d61464d;
+}
+.price-board li:last-child {
+  border: 0;
+}
+.tool-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.65rem;
+  margin-top: 2rem;
+  padding-block: 0.7rem;
+  border-block: 1px solid var(--line);
+  color: var(--red);
+  font: 700 0.98rem var(--sign);
+}
+.tool-strip li + li::before {
+  content: '•';
+  margin-right: 0.65rem;
+}
+.skills-note {
+  margin-top: 0.8rem;
+  max-width: 70ch;
+}
+@media (min-width: 760px) {
+  .skill-boards {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.55rem;
+  }
+  .price-board {
+    padding: 1.2rem 1.25rem;
+  }
+}

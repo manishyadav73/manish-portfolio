@@ -1,0 +1,71 @@
+.award-wall {
+  background: #e9d5b9 url('/paper-grain.png');
+  border-block: 1px solid #b49b7b;
+}
+.award {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+.award__event {
+  font: 700 1.35rem var(--sign);
+  color: var(--red);
+}
+.award__rank {
+  font: 700 clamp(4rem, 8.5vw, 7.8rem)/1 var(--display);
+  letter-spacing: -0.06em;
+  color: var(--green);
+  margin: 0.18em 0;
+}
+.award__rank span {
+  display: block;
+  font: 700 1.12rem var(--sign);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+.award__copy {
+  max-width: 48ch;
+}
+.award__tags {
+  display: flex;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  font: 700 1rem var(--sign);
+}
+.award__tags li {
+  border-bottom: 2px solid #ac8252;
+}
+.award__media {
+  position: relative;
+  max-width: 560px;
+  width: 100%;
+  margin-inline: auto;
+  padding: 8px;
+  background: #926343;
+  border: 3px solid #503e2d;
+  box-shadow:
+    inset 0 0 0 2px #d5ad75,
+    inset 0 0 0 5px #755134,
+    4px 5px #aa947950;
+  transform: rotate(0.7deg);
+}
+.award__media figure {
+  padding: clamp(10px, 2vw, 21px);
+  background: #f5e8cb;
+  border: 1px solid #664a32;
+}
+.award__media a {
+  display: block;
+}
+.award__media img {
+  width: 100%;
+  height: auto;
+  outline: 1px solid #d1bea0;
+}
+@media (min-width: 750px) {
+  .award {
+    grid-template-columns: 0.8fr 1fr;
+    gap: 8%;
+  }
+}
