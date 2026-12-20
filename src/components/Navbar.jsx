@@ -1,25 +1,10 @@
+import { NightSwitch } from '../motion/StreetLights'
 import { useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import TravelCart from '../motion/TravelCart'
 import { Menu, X } from 'lucide-react'
 import { navCopy, navLinks, profile } from '../data/site'
 import { GitHubIcon, LinkedInIcon } from './SocialIcons'
-import { Pushcart } from './StreetArt'
 import '../styles/navigation.css'
-
-function CartProgress() {
-  const reduced = useReducedMotion()
-  const { scrollYProgress } = useScroll()
-  const position = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
-  const turn = useTransform(scrollYProgress, [0, 1], [0, 2160])
-  return (
-    <div className="cart-rail" aria-hidden="true">
-      <motion.i style={{ scaleX: reduced ? 0 : scrollYProgress }} />
-      <motion.div className="cart-track" style={{ x: reduced ? 0 : position }}>
-        <Pushcart className="rail-cart" turn={reduced ? 0 : turn} compact />
-      </motion.div>
-    </div>
-  )
-}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -91,6 +76,7 @@ export default function Navbar() {
           </span>
         </a>
         <ul className="nav-links">{links}</ul>
+        <NightSwitch />
         <a href={profile.github} className="nav-git" target="_blank" rel="noreferrer">
           <GitHubIcon />
           {navCopy.github}
@@ -121,7 +107,7 @@ export default function Navbar() {
           </div>
         </div>
       </nav>
-      <CartProgress />
+      <TravelCart />
     </header>
   )
 }

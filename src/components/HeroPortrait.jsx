@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useMotionView } from '../motion/useMotionView'
+import { useEffect, useRef, useState } from 'react'
 import manishPhoto from '../assets/manish.webp'
-import { Pushcart } from './StreetArt'
 import { portraitCopy, experience, profile } from '../data/site'
 
 const clockFormat = new Intl.DateTimeFormat('en-GB', {
@@ -11,19 +11,22 @@ const clockFormat = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Kolkata',
 })
 
-function useClock() {
+function useClock(visible) {
   const [time, setTime] = useState(() => clockFormat.format(new Date()))
   useEffect(() => {
+    if (!visible) return
     const id = setInterval(() => setTime(clockFormat.format(new Date())), 1000)
     return () => clearInterval(id)
-  }, [])
+  }, [visible])
   return time
 }
 
 export default function HeroPortrait() {
-  const time = useClock()
+  const root = useRef(null)
+  const visible = useMotionView(root)
+  const time = useClock(visible)
   return (
-    <div className="studio">
+    <div className="studio" ref={root}>
       <figure className="studio-frame">
         <div className="studio-mat">
           <svg
@@ -56,7 +59,7 @@ export default function HeroPortrait() {
           <figcaption>{portraitCopy.year}</figcaption>
         </div>
       </figure>
-      <Pushcart className="studio-cart" />
+      <img className="studio-cart" src="/cart-print.svg" width="206" height="155" alt="" />
       <p className="studio-time">
         {profile.location.split(',')[0]} {time} {portraitCopy.zone}
       </p>

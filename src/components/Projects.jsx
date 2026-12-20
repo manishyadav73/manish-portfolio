@@ -1,3 +1,5 @@
+import { ShopLights } from '../motion/StreetLights'
+import { StreetScene } from '../motion/StreetScene'
 import { ArrowUpRight } from 'lucide-react'
 import { ferrywala, projectCopy, prognosai, supportingProjects } from '../data/site'
 import MixPreview from './MixPreview'
@@ -9,6 +11,7 @@ function Shop({ project, kind, id, children }) {
   return (
     <article className={`shop shop-${id}`} id={id}>
       <header className="shop-sign">
+        <ShopLights index={Number(project.index)} />
         <p>
           <span>{project.index}</span>
           {kind}
@@ -62,7 +65,9 @@ export default function Projects() {
         <MixPreview />
         <div className="shop-row">
           <Shop project={ferrywala} kind={ferrywala.kind} id="ferrywala">
-            <FerryWindow />
+            <StreetScene kind="ferrywala">
+              <FerryWindow />
+            </StreetScene>
           </Shop>
           <Shop project={scrap} kind={projectCopy.operations} id="ewaste">
             <CounterWindow />
@@ -71,7 +76,9 @@ export default function Projects() {
             <CounterWindow hotel />
           </Shop>
           <Shop project={prognosai} kind={prognosai.kind} id="prognosai">
-            <GaugeWindow />
+            <StreetScene kind="prognosai">
+              <GaugeWindow />
+            </StreetScene>
           </Shop>
         </div>
       </div>

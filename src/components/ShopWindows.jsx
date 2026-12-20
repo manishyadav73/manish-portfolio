@@ -1,19 +1,25 @@
-import { useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { useMotionView } from '../motion/useMotionView'
+import OrderWire from '../motion/OrderWire'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { ferrywala, mixCopy, projectCopy, prognosai, supportingProjects } from '../data/site'
-import { Pushcart } from './StreetArt'
 import ShopShutter from './ShopShutter'
 
 export function FerryWindow() {
   const [order, setOrder] = useState(0)
-  const reduced = useReducedMotion()
   const [vendor, api, customer] = ferrywala.nodes
   return (
     <div className="shop-window ferry-window">
       <div className="dispatch">
         <div className="dispatch-cart">
-          <Pushcart />
+          <img
+            src="/cart-print.svg"
+            width="206"
+            height="155"
+            loading="lazy"
+            decoding="async"
+            alt=""
+          />
           <b>{vendor.title}</b>
           <small>{vendor.note}</small>
         </div>
@@ -33,19 +39,8 @@ export function FerryWindow() {
             <ArrowUpRight size={15} />
           </button>
         </div>
-        {order > 0 && (
-          <motion.span
-            key={order}
-            aria-hidden="true"
-            className="order-slip"
-            initial={reduced ? false : { left: '87%', rotate: 8 }}
-            animate={{ left: '13%', rotate: -6 }}
-            transition={{ duration: reduced ? 0 : 0.95, ease: 'easeInOut' }}
-          >
-            ✓
-          </motion.span>
-        )}
       </div>
+      <OrderWire order={order} />
       <p className="window-caption">{projectCopy.updates}</p>
       <span id="dispatch-demo" className="sr-only">
         {mixCopy.demo}
@@ -145,28 +140,35 @@ export function CounterWindow({ hotel = false }) {
   )
 }
 
+const loadGauge = () => import('../motion/GaugeInstrument')
+const GaugeInstrument = lazy(loadGauge)
+
 export function GaugeWindow() {
+  const host = useRef(null),
+    awake = useMotionView(host)
+  useEffect(() => {
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          loadGauge()
+          near.disconnect()
+        }
+      },
+      { rootMargin: '700px' },
+    )
+    near.observe(host.current)
+    return () => near.disconnect()
+  }, [])
   const [model, setModel] = useState(0)
   return (
-    <div className="shop-window gauge-window">
-      <svg viewBox="0 0 215 136" aria-hidden="true" stroke="#273b32" strokeLinejoin="round">
-        <path d="M12 130 14 92a93 89 0 0 1 186 1l3 36Z" fill="#8b9a81" strokeWidth="4" />
-        <path d="M24 116a83 83 0 0 1 166 0Z" fill="#f3e7c5" strokeWidth="3" />
-        <path d="M46 71a73 73 0 0 1 86-25" stroke="#5f7a5b" strokeWidth="8" fill="none" />
-        <path d="M139 51a73 73 0 0 1 28 31" stroke="#b56843" strokeWidth="8" fill="none" />
-        {Array.from({ length: 13 }, (_, i) => (
-          <path
-            key={i}
-            transform={`rotate(${(i - 6) * 14} 107 108)`}
-            d="M107 42v8"
-            strokeWidth="2"
-          />
-        ))}
-        <g className="gauge-hand" style={{ transform: `rotate(${model ? 40 : -43}deg)` }}>
-          <path d="m102 106 5-58 4 60Z" fill="#a8412e" strokeWidth="2" />
-        </g>
-        <circle cx="107" cy="108" r="8" fill="#4a5746" />
-      </svg>
+    <div ref={host} className="shop-window gauge-window">
+      <div className="instrument-mount">
+        {awake && (
+          <Suspense fallback={null}>
+            <GaugeInstrument model={model} />
+          </Suspense>
+        )}
+      </div>
       <div className="model-switch">
         {prognosai.models.map(([code, type, name], i) => (
           <button type="button" key={code} aria-pressed={model === i} onClick={() => setModel(i)}>

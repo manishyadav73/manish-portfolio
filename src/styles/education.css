@@ -104,3 +104,30 @@
     margin-top: 1.75rem;
   }
 }
+.route-map {
+  position: relative;
+}
+.journey-bus {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 35px;
+  height: auto;
+  pointer-events: none;
+}
+@media (max-width: 749px) {
+  .route-map .route-stops {
+    margin-left: 32px;
+  }
+  .route-stops li {
+    padding-left: 1.05rem;
+  }
+}
+@media (min-width: 750px) {
+  .route-map {
+    margin-top: 1.5rem;
+  }
+  .journey-bus {
+    width: 60px;
+  }
+}

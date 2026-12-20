@@ -135,3 +135,84 @@
     gap: 6%;
   }
 }
+.sound-art {
+  height: auto;
+  aspect-ratio: 360/105;
+}
+.mix-wave {
+  transform: scaleY(calc(0.13 + 0.87 * var(--gain)));
+  transition: transform 85ms ease-out;
+}
+.wave-band {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  height: 100%;
+  flex: 1;
+  animation: deck-beat var(--pulse-length) ease-in-out var(--phase) infinite;
+  animation-play-state: paused;
+}
+.vu-light {
+  margin-top: 0.35rem;
+  height: 3px;
+  background: #52624b;
+}
+.vu-light i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(calc(0.06 + 0.94 * var(--gain)));
+  animation: lamp-beat var(--pulse-length) ease-in-out infinite;
+  animation-play-state: paused;
+}
+[data-playing='true'] :is(.wave-band, .vu-light i) {
+  animation-play-state: running;
+}
+@keyframes deck-beat {
+  0%,
+  100% {
+    transform: scaleY(0.62);
+  }
+  22% {
+    transform: scaleY(1);
+  }
+  56% {
+    transform: scaleY(0.75);
+  }
+  76% {
+    transform: scaleY(0.85);
+  }
+}
+@keyframes lamp-beat {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  22% {
+    opacity: 1;
+  }
+  56% {
+    opacity: 0.7;
+  }
+  76% {
+    opacity: 0.79;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave-band,
+  .vu-light i {
+    animation: none;
+  }
+  .shop-shutter {
+    display: none;
+  }
+}
+
+.mix-wave .wave-band {
+  display: block;
+  width: 0;
+  min-width: 0;
+  flex: 1;
+}
