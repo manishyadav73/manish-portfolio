@@ -1,3 +1,5 @@
+import { Pause, Play } from 'lucide-react'
+import { motionControls } from '../data/motionControls'
 import { useMotionView } from '../motion/useMotionView'
 import { useEffect, useRef, useState } from 'react'
 import manishPhoto from '../assets/manish.webp'
@@ -25,36 +27,32 @@ export default function HeroPortrait() {
   const root = useRef(null)
   const visible = useMotionView(root)
   const time = useClock(visible)
+  const [paused, setPaused] = useState(false)
   return (
     <div className="studio" ref={root}>
-      <figure className="studio-frame">
-        <div className="studio-mat">
-          <svg
-            className="studio-photo"
-            viewBox="244 15 296 321"
-            role="img"
-            aria-labelledby="portrait-alt"
-          >
-            <title id="portrait-alt">{portraitCopy.alt}</title>
-            <defs>
-              <clipPath id="studio-silhouette">
-                <path d="M237 374Q241 312 268 269L291 227Q303 206 340 195L368 181 375 160 372 140Q352 136 355 104L361 98Q354 76 363 53 373 30 401 25 426 18 450 33 474 40 473 66L467 101Q478 99 467 122L459 137 451 158 451 174Q463 185 484 190 521 200 529 244 538 274 534 309L525 345 506 374Z" />
-              </clipPath>
-            </defs>
-            <rect x="244" y="15" width="296" height="321" fill="#c9c9c0" />
-            <image
-              href={manishPhoto}
-              width="560"
-              height="373.333"
-              clipPath="url(#studio-silhouette)"
-            />
+      <div className="portrait-hanger">
+        <div className="portrait-swing" data-moving={visible && !paused}>
+          <svg className="portrait-wire" viewBox="0 0 320 44" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M18 46 158 3q2-1 4 0l140 43" fill="none" stroke="#48443a" strokeWidth="1.8"
+              strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
           </svg>
-          <figcaption>{portraitCopy.year}</figcaption>
+          <figure className="studio-frame">
+            <img className="studio-photo" src={manishPhoto} width="1152" height="768"
+              fetchPriority="high" alt={portraitCopy.alt} />
+            <figcaption>{portraitCopy.year}</figcaption>
+          </figure>
         </div>
-      </figure>
-      <p className="studio-time">
-        {profile.location.split(',')[0]} {time} {portraitCopy.zone}
-      </p>
+      </div>
+      <div className="portrait-controls">
+        <p className="studio-time">
+          {profile.location.split(',')[0]} {time} {portraitCopy.zone}
+        </p>
+        <button type="button" className="portrait-toggle"
+          aria-label={paused ? motionControls.resumeFrame : motionControls.pauseFrame}
+          onClick={() => setPaused((value) => !value)}>
+          {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
+        </button>
+      </div>
       <div className="studio-ticket">
         <div>
           <small>{portraitCopy.current}</small>
