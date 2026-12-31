@@ -40,9 +40,9 @@ export function StreetScene({ kind, children }) {
             className="passing-street"
             loading="lazy"
             decoding="async"
-            width="720"
-            height="116"
-            src={kind === 'ferrywala' ? '/street-elevation.svg' : '/workshop-elevation.svg'}
+            width="764"
+            height="335"
+            src={kind === 'ferrywala' ? '/studio/pushcart.webp' : '/studio/turbine.webp'}
             alt=""
           />
         </div>

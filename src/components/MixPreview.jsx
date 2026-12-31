@@ -81,9 +81,9 @@ export default function MixPreview() {
         </ul>
         <img
           className="sound-art"
-          src="/sound-stall.svg"
-          width="360"
-          height="105"
+          src="/studio/mixing-desk.webp"
+          width="764"
+          height="335"
           loading="lazy"
           decoding="async"
           alt=""

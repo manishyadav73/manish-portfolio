@@ -38,9 +38,9 @@ export default function RouteJourney({ children }) {
       {children}
       <img
         className="journey-bus"
-        src="/route-bus.svg"
-        width="160"
-        height="75"
+        src="/studio/bus.webp"
+        width="180"
+        height="80"
         loading="lazy"
         decoding="async"
         alt=""

@@ -2,7 +2,6 @@ import { motionControls } from '../data/motionControls'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { spring } from 'framer-motion'
 import { SkipForward } from 'lucide-react'
-import { Sprig } from '../components/StreetArt'
 import { profile, heroCopy } from '../data/site'
 import { useMotionView, useQuietMotion } from './useMotionView'
 import './opening.css'
@@ -69,7 +68,6 @@ export default function OpeningSign() {
         <i className="sign-chain" aria-hidden="true" />
         <i className="sign-chain right-chain" aria-hidden="true" />
         <div className="name-board">
-          <Sprig className="sprig sprig-left" />
           <h1 aria-label={profile.name}>
             <span>{profile.firstName}</span>{' '}
             <span>
@@ -77,7 +75,6 @@ export default function OpeningSign() {
               <b>{heroCopy.stop}</b>
             </span>
           </h1>
-          <Sprig className="sprig sprig-right" />
           <div className="sign-lamps" aria-hidden="true">
             {Array.from({ length: 7 }, (_, i) => (
               <i key={i} style={{ '--delay': 1310 + i * 85 + 'ms' }} />

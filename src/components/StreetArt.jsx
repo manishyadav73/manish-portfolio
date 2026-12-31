@@ -1,20 +1,3 @@
-// A block-printed sprig, mirrored on the two ends of the name board.
-export function Sprig({ className = '' }) {
-  return (
-    <svg className={className} viewBox="0 0 42 100" fill="none" aria-hidden="true">
-      <path
-        d="M11 95Q42 54 17 7M26 65Q10 69 6 78Q18 80 26 65ZM28 51Q39 40 38 32Q27 36 28 51ZM26 37Q14 25 8 27Q11 38 26 37ZM23 24Q30 12 26 4Q19 14 23 24Z"
-        stroke="currentColor"
-        strokeWidth="2"
-        fill="currentColor"
-        strokeLinejoin="round"
-      />
-      <circle cx="10" cy="51" r="3" fill="currentColor" />
-      <circle cx="35" cy="65" r="2.7" fill="currentColor" />
-    </svg>
-  )
-}
-
 function Wheel({ x }) {
   return (
     <g transform={`translate(${x} 126)`}>
