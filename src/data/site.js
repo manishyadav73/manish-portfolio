@@ -119,6 +119,8 @@ export const supportingProjects = [
 export const prognosai = {
   index: '04',
   name: 'PrognosAI',
+  live: 'https://prognosai-prw7.onrender.com/',
+  github: 'https://github.com/manishyadav73/PrognosAi_Infosys-SpringBoard',
   kind: 'AI / ML',
   summary:
     'Predictive maintenance system for estimating the Remaining Useful Life of equipment from sensor data.',
@@ -131,6 +133,17 @@ export const prognosai = {
     ['LSTM', 'Sequence model', 'Long short-term memory'],
     ['GRU', 'Sequence model', 'Gated recurrent unit'],
   ],
+}
+
+export const campusDepartures = {
+  index: '05',
+  name: 'Campus Departures',
+  kind: 'Event management',
+  summary: 'A campus event portal where students browse events, reserve a place and collect a QR pass.',
+  description: 'Organizers manage events and attendee lists. The booking API checks capacity and prevents duplicate registrations.',
+  tech: ['React', 'Spring Boot', 'PostgreSQL'],
+  live: 'https://campus-departures.vercel.app/',
+  github: 'https://github.com/manishyadav73/campus-Event',
 }
 
 export const experience = {
@@ -155,7 +168,7 @@ export const experience = {
 export const heroStack = ['React', 'Java', 'Spring Boot', 'MySQL', 'JavaScript', 'Git']
 
 export const aboutStats = [
-  { value: '5', label: 'Selected projects', note: 'Marketplace, music software, operations tools and machine learning' },
+  { value: '6', label: 'Selected projects', note: 'Marketplace, music software, operations tools and machine learning' },
   { value: '8.3', label: 'B.Tech CGPA', note: 'Computer Science Engineering, Vel Tech' },
   { value: '5606', label: 'TCS CodeVita rank', note: 'Season XIII, global ranking' },
   { value: '2027', label: 'Graduating', note: 'Open to software engineering roles' },

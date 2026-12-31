@@ -28,7 +28,6 @@ export default function Hero() {
         </div>
         <HeroPortrait />
       </div>
-      <div className="street-elevation" aria-hidden="true" />
       <div className="hero-ledger">
         <div className="wrap">
           <ul aria-label={heroCopy.technologies}>

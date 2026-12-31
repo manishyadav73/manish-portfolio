@@ -2,7 +2,7 @@
 
 Baseline from main at `9f5064f`. Each row names the field in `src/data/site.js`. Repeated values are listed at each source field. Spaces inside paragraphs follow browser whitespace rules.
 
-The review accounts for all 266 baseline fields. Browser checks include visible copy, accessible labels, metadata and destinations. Internal record IDs and the intentionally empty email are identified separately.
+The original review accounts for all 266 baseline fields. The live-project update adds Campus Departures and both demo destinations, and updates the selected project count. Browser checks include visible copy, accessible labels, metadata and destinations. Internal record IDs and the intentionally empty email are identified separately.
 
 ## Assets and behavior
 
@@ -51,7 +51,7 @@ The review accounts for all 266 baseline fields. Browser checks include visible 
 
 | Field | Content | Review |
 | --- | --- | --- |
-| `aboutStats.0.value` | 5 | Present |
+| `aboutStats.0.value` | 6 | Present |
 | `aboutStats.0.label` | Selected projects | Present |
 | `aboutStats.0.note` | Marketplace, music software, operations tools and machine learning | Present |
 | `aboutStats.1.value` | 8.3 | Present |
@@ -324,6 +324,8 @@ The review accounts for all 266 baseline fields. Browser checks include visible 
 
 | Field | Content | Review |
 | --- | --- | --- |
+| `prognosai.live` | https://prognosai-prw7.onrender.com/ | Present |
+| `prognosai.github` | https://github.com/manishyadav73/PrognosAi_Infosys-SpringBoard | Present |
 | `prognosai.index` | 04 | Present |
 | `prognosai.name` | PrognosAI | Present |
 | `prognosai.kind` | AI / ML | Present |
@@ -417,3 +419,18 @@ The review accounts for all 266 baseline fields. Browser checks include visible 
 | `supportingProjects.1.focus.0` | Availability | Present |
 | `supportingProjects.1.focus.1` | Reservations | Present |
 | `supportingProjects.1.focus.2` | Guest records | Present |
+
+## campusDepartures
+
+| Field | Content | Review |
+| --- | --- | --- |
+| `campusDepartures.index` | 05 | Present |
+| `campusDepartures.name` | Campus Departures | Present |
+| `campusDepartures.kind` | Event management | Present |
+| `campusDepartures.summary` | A campus event portal where students browse events, reserve a place and collect a QR pass. | Present |
+| `campusDepartures.description` | Organizers manage events and attendee lists. The booking API checks capacity and prevents duplicate registrations. | Present |
+| `campusDepartures.tech.0` | React | Present |
+| `campusDepartures.tech.1` | Spring Boot | Present |
+| `campusDepartures.tech.2` | PostgreSQL | Present |
+| `campusDepartures.live` | https://campus-departures.vercel.app/ | Present |
+| `campusDepartures.github` | https://github.com/manishyadav73/campus-Event | Present |

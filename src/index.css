@@ -18,13 +18,13 @@
   font-display: optional;
 }
 :root {
-  --cream: #f4ecd9;
-  --paper: #fff8e7;
-  --ink: #24372f;
-  --green: #245743;
-  --red: #9a3c29;
-  --gold: #dfab47;
-  --line: #b7a98b;
+  --cream: #cdcbd6;
+  --paper: #faf8f5;
+  --ink: #2f3020;
+  --green: #505a30;
+  --red: #823e28;
+  --gold: #d96846;
+  --line: #aaa7ae;
   --display: Eczar, Georgia, serif;
   --sign: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --body: 'DM Sans', Arial, sans-serif;
@@ -65,7 +65,7 @@ button {
   outline-offset: 4px;
 }
 ::selection {
-  background: #f5c976;
+  background: #efb09a;
   color: #23352e;
 }
 .wrap {
